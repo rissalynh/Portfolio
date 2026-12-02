@@ -5,93 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rissalyn Hara Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a printed marketing portfolio, soft and romantic, paged like a lookbook
-   IDEA a Canva portfolio deck turned into a scrolling site: striped page edges, script over ghost caps
-   PICTURE her real carousels playing inside phone mockups on the My Work page
-   COLOUR Noir Cabernet: paper and blush grounds, mauve stripes and ghost caps, cabernet script, wine bands, noir ink
-   TYPE Soft Romance: Pinyon Script over Bodoni Moda capitals, Jost for body
-   LAYOUT each section is a page between stripe bands; phone: everything stacks, phones swipe sideways */
-:root{color-scheme:light dark;--paper:light-dark(#f8f2ef,#151113);--blush:light-dark(#E6D7D1,#221a1c);--tan:light-dark(#e2cdc6,#2c1f22);--card:light-dark(#fdf9f7,#1b1517);--ghost:light-dark(#dcbcbf,#4d3236);--script:light-dark(#7B1F33,#d99aa5);--ink:light-dark(#121012,#ecdfd9);--mute:light-dark(#5b4246,#b99ea2);--wine:#4A0F1E;--mauve:#9C6B6F;--line:light-dark(#d9c3bd,#3a2a2d);--s1:light-dark(#ecdcd8,#241b1d);--s2:light-dark(#d9b8bb,#33242a)}
+/* VOICE occasion: Rissa's own scrapbook portfolio, romantic, playful and polished
+   IDEA a marketer's scrapbook: taped polaroids, story highlights, and the stitched thread from her BMG carousel sewing the pages together
+   PICTURE her headshot polaroid with a beach snap tucked beside it; her carousels play in phone mockups
+   COLOUR Noir Cabernet: paper and blush grounds, mauve ghost caps, cabernet script and thread, wine bands, noir ink
+   TYPE Ballet (whimsical swash script) over Bodoni Moda capitals, Jost for body
+   LAYOUT pages divided by scallop edges; laptop: words left, polaroids right; phone: name, polaroids, words */
+:root{color-scheme:light dark;--paper:light-dark(#f8f2ef,#151113);--blush:light-dark(#E6D7D1,#221a1c);--tan:light-dark(#e2cdc6,#2c1f22);--card:light-dark(#fdf9f7,#1b1517);--ghost:light-dark(#dcbcbf,#4d3236);--script:light-dark(#7B1F33,#e0a3ad);--ink:light-dark(#121012,#ecdfd9);--mute:light-dark(#5b4246,#b99ea2);--wine:#4A0F1E;--mauve:#9C6B6F;--line:light-dark(#d9c3bd,#3a2a2d);--tape:light-dark(rgba(230,215,209,.85),rgba(156,107,111,.55))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
-body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip;position:relative}
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit}
 p{margin:0}
 a{color:inherit}
 h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;margin:0;line-height:1.15}
-.stripes{height:30px;background:repeating-linear-gradient(90deg,var(--s1) 0 14px,var(--s2) 14px 22px)}
-.page{position:relative;padding:clamp(40px,6vw,84px) max(5vw,16px)}
+#thread{position:absolute;inset:0;width:100%;pointer-events:none;z-index:0}
+.page{position:relative;z-index:1;padding:clamp(48px,6vw,88px) max(5vw,16px)}
 .page.alt{background:var(--blush)}
 .wrap{max-width:1180px;margin:0 auto;position:relative}
-.tag{position:absolute;top:18px;left:max(2vw,16px);font:500 11px/1.4 Jost,sans-serif;letter-spacing:.06em;color:var(--mute);border-bottom:1.5px solid var(--mauve);padding-bottom:6px}
+.scallop{height:22px;position:relative;z-index:1;background:radial-gradient(circle at 50% 0,var(--from) 11px,var(--to) 11.5px) 0 0/26px 22px repeat-x}
 .tt{position:relative;margin:0 0 clamp(28px,4vw,48px);line-height:.9;text-align:var(--al,left)}
-.tt .g{display:block;font-family:"Bodoni Moda",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(52px,9vw,118px);color:var(--ghost);text-shadow:3px 6px 10px rgba(74,15,30,.22)}
-.tt .s{display:block;font-family:"Pinyon Script",cursive;font-size:clamp(46px,6.6vw,90px);color:var(--script);margin-bottom:-.42em;position:relative;z-index:1;padding-left:var(--sp,.4em)}
+.tt .g{display:block;font-family:"Bodoni Moda",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(52px,8.5vw,112px);color:var(--ghost);text-shadow:3px 6px 10px rgba(74,15,30,.2)}
+.tt .s{display:block;font-family:Ballet,"Pinyon Script",cursive;font-weight:400;font-size:clamp(42px,6vw,82px);color:var(--script);margin-bottom:-.36em;position:relative;z-index:1;padding-left:var(--sp,.3em);line-height:1.2}
 .tt.c{--al:center;--sp:0}
-nav{position:fixed;top:0;left:0;right:0;z-index:8;background:var(--wine);color:#E6D7D1;padding:8px max(5vw,16px);transform:translateY(-100%);transition:transform .3s}
+.eyebrow{font:500 13px/1.4 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;background:var(--wine);color:#E6D7D1;padding:8px max(5vw,16px);transform:translateY(-100%);transition:transform .3s}
 nav.on{transform:none}
 nav .in{max-width:1180px;margin:0 auto;display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap}
-nav b{font:400 24px/1 "Pinyon Script",cursive;margin-right:auto}
+nav b{font:400 26px/1.3 Ballet,cursive;margin-right:auto}
 nav .ln{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}
-nav a{text-decoration:none;font-weight:400;font-size:15px;white-space:nowrap;padding:4px 0;border-bottom:1.5px solid transparent}
+nav a{text-decoration:none;font-size:15px;white-space:nowrap;padding:4px 0;border-bottom:1.5px solid transparent}
 nav a.cur,nav a:hover{border-color:#E6D7D1}
-.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
-.pill{font-family:"Bodoni Moda",serif;font-size:clamp(14px,1.6vw,19px);text-transform:uppercase;letter-spacing:-.01em;background:var(--tan);border-radius:999px;padding:6px 18px}
-.cover{padding-top:28px;padding-bottom:0}
-.cover .hero{position:relative;margin-top:clamp(40px,7vw,90px);text-align:center}
-.cover .hero::before{content:"";position:absolute;left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));top:52%;bottom:-1px;background:var(--blush);z-index:0}
-.cover .hero::after{content:"";position:absolute;left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));top:52%;border-top:1.5px solid var(--mauve);z-index:0}
-.cover .tt{z-index:1;margin:0}
-.cover .tt .g{font-size:clamp(64px,13vw,170px)}
-.cover .tt .s{font-size:clamp(64px,10vw,140px);margin-bottom:-.5em}
-.cover .name{position:relative;z-index:1;font-family:"Bodoni Moda",serif;font-size:clamp(24px,3.4vw,40px);letter-spacing:.04em;padding:clamp(22px,3vw,34px) 0 clamp(40px,6vw,70px);color:var(--ink)}
-.cover .corner{position:absolute;right:0;bottom:22px;z-index:1;font:500 11px/1.4 Jost;letter-spacing:.06em;color:var(--mute);text-align:left}
-.toc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;align-items:center}
-.tocbox{background:var(--tan);border-radius:32px;padding:clamp(16px,2.4vw,26px)}
-.tocbox .tt{margin:6px 0 16px}
-.tocbox .tt .g{font-size:clamp(44px,6vw,80px)}
-.tocbox .tt .s{font-size:clamp(40px,5vw,66px)}
-.tocbox ol{list-style:none;margin:0;padding:8px 22px;background:var(--card);border-radius:22px}
-.tocbox a{display:flex;justify-content:space-between;gap:16px;padding:12px 0;text-decoration:none;font-size:17px;font-weight:400;border-bottom:1px solid var(--line)}
-.tocbox li:last-child a{border:0}
-.tocbox a span{font-variant-numeric:tabular-nums;color:var(--script)}
-.tocbox a:hover,.tocbox a:focus-visible{color:var(--script);outline:none}
-.toc .intro{font-size:17px}
-.toc .intro .big{font-family:"Bodoni Moda",serif;font-size:clamp(24px,2.8vw,32px);line-height:1.25;font-weight:400;margin-bottom:18px}
-.who{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
-.col{position:relative;min-height:440px}
-.col img{position:absolute;border-radius:16px;box-shadow:0 10px 24px rgba(74,15,30,.18);object-fit:cover;cursor:zoom-in}
-.c1 img:nth-child(1){left:0;top:0;width:66%;aspect-ratio:4/5;transform:rotate(-3deg)}
-.c1 img:nth-child(2){right:0;top:38%;width:58%;aspect-ratio:4/5;transform:rotate(3deg)}
-.c3 img:nth-child(1){right:0;top:0;width:72%;aspect-ratio:4/5;transform:rotate(2deg)}
-.c3 img:nth-child(2){left:0;top:40%;width:56%;aspect-ratio:4/5;transform:rotate(-3deg)}
+.hero{padding-top:clamp(36px,5vw,64px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px 48px;align-items:center}
+.hero .tt{margin:18px 0 22px}
+.hero .tt .s{font-size:clamp(70px,11vw,150px);margin-bottom:-.42em;padding-left:.12em}
+.hero .tt .g{font-size:clamp(64px,10.5vw,148px)}
+.lede{font-size:18px;max-width:44ch}
+.lede b{font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--wine);color:#E6D7D1;text-decoration:none;font-weight:500;border:1.5px solid var(--wine)}
+.btn.o{background:transparent;color:var(--script);border-color:var(--script)}
+.btn:hover{filter:brightness(1.15)}
+.snaps{position:relative;min-height:560px}
+.pol{position:absolute;background:#fffdfb;padding:12px 12px 0;box-shadow:0 14px 30px rgba(74,15,30,.22);border-radius:4px;cursor:zoom-in;border:0}
+.pol img{width:100%;object-fit:cover;aspect-ratio:4/5}
+.pol .cap{display:block;font:400 clamp(22px,2.2vw,30px)/1.6 Ballet,cursive;color:#7B1F33;text-align:center;padding:2px 4px 6px}
+.pol::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;transform:translateX(-50%) rotate(-4deg);background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.p1{right:4%;top:0;width:min(66%,330px);transform:rotate(3deg)}
+.p2{left:0;bottom:0;width:min(44%,220px);transform:rotate(-7deg)}
+.p2::before{left:30%}
+.highlights{display:flex;gap:clamp(14px,2.4vw,30px);overflow-x:auto;padding:8px 4px 12px;scrollbar-width:none;justify-content:space-between}
+.highlights::-webkit-scrollbar{display:none}
+.hl{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;width:92px}
+.hl .ring{width:84px;height:84px;border-radius:50%;padding:3px;background:conic-gradient(#7B1F33,#9C6B6F,#E6D7D1,#7B1F33);transition:transform .2s}
+.hl .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--paper)}
+.hl span{font-size:14px;text-align:center;line-height:1.3}
+.hl:hover .ring,.hl:focus-visible .ring{transform:scale(1.07)}
+.hl:focus-visible{outline:none}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;align-items:center}
 .who .txt p+p{margin-top:16px}
 .who .txt{font-size:17px}
+.board{position:relative;min-height:780px}
+.board .pol{width:min(47%,250px)}
+.b1{left:0;top:0;transform:rotate(-5deg)}
+.b2{right:0;top:70px;transform:rotate(4deg)}
+.b3{left:12%;bottom:0;transform:rotate(3deg)}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts3 div{background:var(--card);border-radius:18px;padding:14px;border:1.5px solid var(--line)}
+.facts3 b{display:block;font:400 30px/1.2 Ballet,cursive;color:var(--script)}
+.facts3 span{font-size:14px;color:var(--mute)}
 .phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,26px);position:relative}
-.phones::before{content:"";position:absolute;left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));top:42%;bottom:-40px;background:var(--blush);z-index:0}
-.ph{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px}
-.ph h3{font:600 13px/1.25 Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-align:center;min-height:2.5em;display:flex;align-items:end}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ph h3{font:600 13px/1.25 Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;min-height:2.5em;display:flex;align-items:end}
 .frame{width:100%;max-width:230px;background:#121012;border-radius:34px;padding:9px;box-shadow:0 18px 30px rgba(18,16,18,.28);position:relative}
 .frame::before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:34%;height:14px;background:#121012;border-radius:10px;z-index:2}
-.screen{border-radius:26px;overflow:hidden;background:#222}
+.screen{border-radius:26px;overflow:hidden;background:var(--sbg,#fff)}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .track button{flex:0 0 100%;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in}
-.track img{width:100%;aspect-ratio:9/16;object-fit:contain;background:var(--sbg,#fff)}
-.dots{display:flex;gap:6px;justify-content:center;align-items:center;min-height:44px}
-.dots button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.track img{width:100%;aspect-ratio:9/16;object-fit:contain}
+.dots{display:flex;justify-content:center;align-items:center;min-height:44px}
+.dots button{width:26px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
 .dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--mauve);opacity:.4}
-.dots button[aria-current=true]::after{opacity:1;background:var(--script);width:20px;border-radius:4px}
-.dots.many button{width:22px}
+.dots button[aria-current=true]::after{opacity:1;background:var(--script);width:18px;border-radius:4px}
 .ph p{font-size:14px;text-align:center;color:var(--mute);max-width:24ch}
-.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:64px;position:relative;z-index:1}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:56px}
 .panel{background:var(--tan);border-radius:28px;padding:10px;display:flex;flex-direction:column}
 .panel .in{background:var(--card);border-radius:20px;padding:20px 22px;flex:1}
-.panel .scr{font:400 clamp(30px,3.4vw,40px)/1 "Pinyon Script",cursive;color:var(--script);padding:10px 12px 12px}
+.panel .scr{font:400 clamp(30px,3.2vw,40px)/1.4 Ballet,cursive;color:var(--script);padding:4px 12px 6px}
 .panel ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px}
 .panel .who2{font-size:14px;color:var(--mute)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;align-items:start}
@@ -117,7 +123,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .strip button{flex:0 0 clamp(150px,18%,210px);scroll-snap-align:start;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:zoom-in;box-shadow:0 6px 14px rgba(74,15,30,.14)}
 .strip img{aspect-ratio:4/5;object-fit:cover;width:100%}
 .route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:8px 0 22px;position:relative}
-.route::before{content:"";position:absolute;left:8%;right:8%;top:22px;height:4px;border-radius:2px;background:linear-gradient(90deg,#9C6B6F,#7B1F33,#4A0F1E)}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:23px;border-top:3px dashed #9C6B6F}
 .stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;font:400 15px Jost,sans-serif;cursor:pointer;padding:0 4px;min-height:44px}
 .stop i{width:48px;height:48px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;font:600 17px "Bodoni Moda",serif;font-style:normal;transition:all .2s}
 .stop[aria-pressed=true] i{background:#7B1F33;border-color:#7B1F33;color:#fff;transform:scale(1.1)}
@@ -126,41 +132,40 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .tiers b{display:block;font:500 18px "Bodoni Moda",serif}
 .bring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .bring .in{text-align:center}
-.bring li{list-style:none;font-family:"Bodoni Moda",serif;font-size:clamp(17px,1.7vw,21px);padding:6px 0}
 .bring ul{padding:0;margin:0}
+.bring li{list-style:none;font-family:"Bodoni Moda",serif;font-size:clamp(17px,1.7vw,21px);padding:6px 0}
 .pie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:center}
-.pie p{font-size:16px}
 .pie p+p{margin-top:14px}
-.pfig{position:relative;max-width:440px;width:100%;margin:0 auto;aspect-ratio:1}
+.pfig{max-width:420px;width:100%;margin:0 auto;aspect-ratio:1}
 .pfig svg{width:100%;height:100%;overflow:visible}
-.pfig path{cursor:pointer;transition:transform .25s;transform-origin:50% 50%;stroke:var(--paper);stroke-width:3}
+.pfig path{cursor:pointer;transition:transform .25s;transform-origin:50% 50%;stroke:var(--blush);stroke-width:3}
 .pfig path:focus{outline:none}
 .pfig path.on,.pfig path:focus-visible{transform:scale(1.04)}
-.plist{margin-top:18px;background:var(--card);border-radius:20px;padding:16px 20px}
-.plist h3{font-size:20px;margin-bottom:6px}
-.plist ul{margin:0;padding-left:18px}
 .pkeys{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .pkeys button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
 .pkeys i{width:12px;height:12px;border-radius:50%}
 .pkeys button[aria-pressed=true]{border-color:var(--script)}
-.exp{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:40px;align-items:start}
+.plist{margin-top:14px;background:var(--card);border-radius:20px;padding:16px 20px}
+.plist h3{font-size:20px;margin-bottom:6px}
+.plist ul{margin:0;padding-left:18px}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:start}
 .job{padding:16px 0;border-top:1.5px solid var(--line)}
 .job h3{font:500 15px/1.3 Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .job .org{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--script);margin:2px 0 8px}
 .job ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
-.exp .frame{max-width:240px;position:sticky;top:80px}
+.exp .side{position:sticky;top:90px}
 .connect{background:var(--wine);color:#E6D7D1}
 .connect .tt .g{color:#7a3a48;text-shadow:3px 6px 12px rgba(0,0,0,.35)}
-.connect .tt .s{color:#e8b8bf}
-.conn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:end}
-.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.lk{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;text-align:center;padding:22px 12px;border-radius:24px;background:#5a1828;transition:background .2s}
+.connect .tt .s{color:#f0c4ca}
+.conn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:32px 56px;align-items:center}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.lk{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;text-align:center;padding:20px 12px;border-radius:24px;background:#5a1828;transition:background .2s}
 .lk:hover,.lk:focus-visible{background:#6b2133}
-.lk svg{width:48px;height:48px;fill:#E6D7D1}
+.lk svg{width:44px;height:44px;fill:#E6D7D1}
 .lk b{font:400 20px "Bodoni Moda",serif}
 .lk span{font-size:14px;color:#d9bfc2;overflow-wrap:anywhere}
-.small{font-size:13px;color:#cfaeb3;margin-top:36px}
-.connect .pill{background:#5a1828;color:#E6D7D1}
+.conn .pol{position:relative;transform:rotate(-4deg);width:min(100%,300px);margin:0 auto}
+.small{font-size:13px;color:#cfaeb3;margin-top:40px}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(18,16,18,.93);display:none;align-items:center;justify-content:center;padding:16px}
 .lb.open{display:flex}
 .lb figure{margin:0;display:grid;gap:12px;justify-items:center}
@@ -168,73 +173,70 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .lb figcaption{color:#E6D7D1;font-size:15px;text-align:center}
 .lbb{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#E6D7D1;color:#121012;font-size:22px;cursor:pointer}
 .lbx{top:12px;right:12px}.lbp{left:12px;top:50%}.lbn{right:12px;top:50%}
-@media(max-width:980px){.phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(200px,42%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.ph{scroll-snap-align:center}.phones::before{display:none}.who{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.who .txt{grid-column:1/-1;order:-1}.col{min-height:340px}.bring{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bring .mid{display:none}}
-@media(max-width:1100px){.tag{position:static;display:inline-block;margin:-12px 0 22px}}
-@media(max-width:760px){.toc,.two,.pie,.conn,.exp{grid-template-columns:minmax(0,1fr)}.exp .frame{display:none}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.route::before{display:none}.tiers{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}.pills{justify-content:flex-start}}
-@media(max-width:560px){.phones{grid-auto-columns:72%}.who{grid-template-columns:minmax(0,1fr)}.c3{display:none}.col{min-height:300px}.bring{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:minmax(0,1fr)}.cover .corner{display:none}.lbp,.lbn{top:auto;bottom:14px}}
+@media(max-width:980px){.phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(200px,42%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.ph{scroll-snap-align:center}.bring{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.highlights{justify-content:flex-start}}
+@media(max-width:800px){.hgrid,.who,.two,.pie,.conn,.exp{grid-template-columns:minmax(0,1fr)}.snaps{min-height:470px;max-width:420px;width:100%;margin:0 auto}.board{min-height:760px;max-width:460px;width:100%;margin:0 auto}.exp .side{display:none}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.route::before{display:none}.tiers{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:560px){.phones{grid-auto-columns:72%}.bring{grid-template-columns:minmax(0,1fr)}.links,.facts3{grid-template-columns:minmax(0,1fr)}.board{min-height:560px}.lbp,.lbn{top:auto;bottom:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg id="thread" aria-hidden="true"></svg>
 <nav id="nav" aria-label="Sections"><div class="in"><b>Rissalyn Hara</b><div class="ln" id="navln"></div></div></nav>
 
-<header class="page cover" id="top">
- <div class="wrap">
-  <div class="pills"><span class="pill">Marketing</span><span class="pill">Social media</span><span class="pill">Content strategy</span><span class="pill">Campaigns</span><span class="pill">HubSpot</span></div>
-  <div class="hero">
-   <h1 class="tt c"><span class="s">Marketing</span><span class="g">Portfolio</span></h1>
-   <p class="name">RISSALYN HARA</p>
-   <p class="corner">RISSALYN HARA<br>MARKETING<br>CONTENT STRATEGY</p>
+<header class="page hero" id="top">
+ <div class="wrap hgrid">
+  <div>
+   <p class="eyebrow">Marketing &amp; content portfolio · 2026</p>
+   <h1 class="tt"><span class="s">Rissalyn</span><span class="g">Hara</span></h1>
+   <p class="lede"><b>Social content, campaign strategy and the systems behind them.</b> I make the posts people stop scrolling for at Boxer Marketing Group and Pacific University, and I like knowing why they worked.</p>
+   <div class="btns"><a class="btn" href="#work">See my work</a><a class="btn o" href="#connect">Say hi</a></div>
+  </div>
+  <div class="snaps">
+   <button class="pol p1" data-photo="0"><img src="img/me-headshot.webp" alt="Rissalyn Hara, seated portrait"><span class="cap">hi, I'm Rissa!</span></button>
+   <button class="pol p2" data-photo="1"><img src="img/me-beach.webp" alt="Rissalyn on the beach in a floral dress"><span class="cap">sunny side</span></button>
   </div>
  </div>
 </header>
-<div class="stripes"></div>
 
-<section class="page" id="contents">
- <p class="tag">RISSALYN HARA<br>MARKETING<br>CONTENT STRATEGY</p>
- <div class="wrap toc">
-  <div class="intro">
-   <p class="big">Social content, campaign strategy and the marketing systems behind them.</p>
-   <p>A walk through my work for Boxer Marketing Group, Pacific University's AMA chapter and a live client campaign, plus the strategy projects that taught me how to reach the right audience with the right message.</p>
-  </div>
-  <div class="tocbox">
-   <h2 class="tt c"><span class="s">Table of</span><span class="g">Contents</span></h2>
-   <ol id="toc"></ol>
-  </div>
- </div>
-</section>
-<div class="stripes"></div>
-
-<section class="page" id="intro">
- <p class="tag">RISSALYN HARA<br>MARKETING<br>CONTENT STRATEGY</p>
+<section class="page" id="chapters" style="padding-top:8px">
  <div class="wrap">
-  <h2 class="tt"><span class="s">Who is....</span><span class="g">Rissalyn</span></h2>
-  <div class="who">
-   <div class="col c1"><img src="img/hired-1.webp" alt="You hired us just to post carousel cover" data-k="hired" data-i="0"><img src="img/girlies-3.webp" alt="Social Butterfly budget slide" data-k="girlies" data-i="2"></div>
-   <div class="txt">
-    <p>My name is Rissalyn Hara, and I'm a student at Pacific University taking on real marketing work wherever I can find it. I create social content for Boxer Marketing Group, our student-run marketing agency, and for Pacific's AMA chapter and Boxer Business Group.</p>
-    <p>I like the whole picture: the carousel people stop scrolling for, the strategy that decides what it says, and the data that shows whether it worked. On a recent client campaign I owned the HubSpot side, from cleaning prospect lists to scoring leads by how they interact.</p>
-    <p>Every piece here was made for a real audience, whether that's small-business owners, students at a campus event, or Gen Z girls learning to budget.</p>
-   </div>
-   <div class="col c3"><img src="img/plate-3.webp" alt="We take marketing off your plate slide" data-k="plate" data-i="2"><img src="img/speaker-2.webp" alt="Guest speaker recap quote slide" data-k="speaker" data-i="1"></div>
+  <h2 class="tt c" style="margin-bottom:28px"><span class="s">tap a</span><span class="g" style="font-size:clamp(44px,6vw,80px)">Highlight</span></h2>
+  <div class="highlights" id="highlights"></div>
+ </div>
+</section>
+<div class="scallop" style="--from:var(--paper);--to:var(--blush)"></div>
+
+<section class="page alt" id="intro">
+ <div class="wrap who">
+  <div class="txt">
+   <h2 class="tt"><span class="s">who is...</span><span class="g">Rissa</span></h2>
+   <p>I'm Rissalyn Hara, a student at Pacific University who takes on real marketing work wherever I can find it. I create social content for Boxer Marketing Group, our student-run marketing agency, and for Pacific's AMA chapter and Boxer Business Group.</p>
+   <p>I like the whole picture: the carousel people save, the strategy that decides what it says, and the data that shows whether it worked. On a recent client campaign I owned the HubSpot side, from cleaning prospect lists to scoring leads by how they interact.</p>
+   <p>Every piece here was made for a real audience, whether that's small-business owners, students at a campus event, or Gen Z girls learning to budget.</p>
+   <div class="facts3"><div><b>Pacific</b><span>University, Oregon</span></div><div><b>BMG</b><span>Social and brand content</span></div><div><b>HubSpot</b><span>Client campaign ops</span></div></div>
+  </div>
+  <div class="board">
+   <button class="pol b1" data-photo="2"><img src="img/me-soccer.webp" alt="Rissalyn on the soccer field in a Pacific Soccer shirt"><span class="cap">game day</span></button>
+   <button class="pol b2" data-photo="3"><img src="img/me-toast.webp" alt="Rissalyn with a honey toast dessert"><span class="cap">dessert first</span></button>
+   <button class="pol b3" data-photo="4"><img src="img/me-garden.webp" alt="Rissalyn under a wooden gate in a garden"><span class="cap">slow days</span></button>
   </div>
  </div>
 </section>
-<div class="stripes"></div>
+<div class="scallop" style="--from:var(--blush);--to:var(--paper)"></div>
 
 <section class="page" id="work">
  <div class="wrap">
-  <h2 class="tt c"><span class="s">My</span><span class="g">Work</span></h2>
+  <h2 class="tt c"><span class="s">swipe through</span><span class="g">My Work</span></h2>
   <div class="phones" id="phones"></div>
   <div class="more" id="more"></div>
  </div>
 </section>
-<div class="stripes"></div>
+<div class="scallop" style="--from:var(--paper);--to:var(--blush)"></div>
 
 <section class="page alt" id="girlies">
- <p class="tag">CASE STUDY<br>CAMPAIGN STRATEGY</p>
  <div class="wrap">
-  <h2 class="tt"><span class="s">Girlies on a</span><span class="g">Budget</span></h2>
+  <p class="eyebrow">Case study · campaign strategy</p>
+  <h2 class="tt"><span class="s">girlies on a</span><span class="g">Budget</span></h2>
   <div class="two">
    <div>
     <p><b>The brief:</b> create a digital campaign that makes financial wellness matter to Gen Z and gets them to act.</p>
@@ -246,7 +248,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
      <div><dt>Call to action</dt><dd>Save, share, comment your strategy, and try your split next month</dd></div>
     </dl>
    </div>
-   <div class="panel"><div class="in" aria-live="polite">
+   <div class="panel"><div class="scr">which girlie are you?</div><div class="in" aria-live="polite">
     <div class="chips" id="personas"></div>
     <div class="pname" id="pname"></div>
     <p class="pdesc" id="pdesc"></p>
@@ -258,37 +260,34 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   <div class="strip" id="gstrip" aria-label="Girlies on a Budget slides"></div>
  </div>
 </section>
-<div class="stripes"></div>
+<div class="scallop" style="--from:var(--blush);--to:var(--paper)"></div>
 
 <section class="page" id="pacscape">
- <p class="tag">CASE STUDY<br>MARKETING OPERATIONS</p>
  <div class="wrap">
-  <h2 class="tt"><span class="s">The lead</span><span class="g">Pipeline</span></h2>
+  <p class="eyebrow">Case study · marketing operations</p>
+  <h2 class="tt"><span class="s">the lead</span><span class="g">Pipeline</span></h2>
   <p style="max-width:62ch;margin-bottom:26px">For the Pacscape Washington campaign (the Osprey project, with BMG and the Bloqs web team), I owned everything HubSpot. Select a stage to see what it involved.</p>
   <div class="route" id="route" role="group" aria-label="Pipeline stages"></div>
   <div class="panel"><div class="in" id="detail" aria-live="polite"></div></div>
  </div>
 </section>
-<div class="stripes"></div>
 
 <section class="page" id="skills">
- <p class="tag">RISSALYN HARA<br>MARKETING<br>CONTENT STRATEGY</p>
  <div class="wrap">
-  <h2 class="tt c"><span class="s">What I Bring</span><span class="g">Skills</span></h2>
+  <h2 class="tt c"><span class="s">what I bring</span><span class="g">Skills</span></h2>
   <div class="bring">
-   <div class="panel"><div class="scr">Creative</div><div class="in"><ul><li>Instagram carousels</li><li>Reels</li><li>Event promotion</li><li>Captions and copy</li><li>Proofreading</li></ul></div></div>
-   <div class="panel"><div class="scr">Strategy</div><div class="in"><ul><li>Audience insights</li><li>Key messaging</li><li>Campaign planning</li><li>Brand voice</li><li>Presenting</li></ul></div></div>
-   <div class="panel"><div class="scr">Systems</div><div class="in"><ul><li>HubSpot forms</li><li>UTM tracking</li><li>Email authentication</li><li>Lead segmentation</li><li>Data qualification</li></ul></div></div>
+   <div class="panel"><div class="scr">creative</div><div class="in"><ul><li>Instagram carousels</li><li>Reels</li><li>Event promotion</li><li>Captions and copy</li><li>Proofreading</li></ul></div></div>
+   <div class="panel"><div class="scr">strategy</div><div class="in"><ul><li>Audience insights</li><li>Key messaging</li><li>Campaign planning</li><li>Brand voice</li><li>Presenting</li></ul></div></div>
+   <div class="panel"><div class="scr">systems</div><div class="in"><ul><li>HubSpot forms</li><li>UTM tracking</li><li>Email authentication</li><li>Lead segmentation</li><li>Data qualification</li></ul></div></div>
   </div>
  </div>
 </section>
-<div class="stripes"></div>
+<div class="scallop" style="--from:var(--paper);--to:var(--blush)"></div>
 
 <section class="page alt" id="pie">
- <p class="tag">RISSALYN HARA<br>MARKETING<br>CONTENT STRATEGY</p>
  <div class="wrap pie">
   <div>
-   <h2 class="tt"><span class="s" style="font-size:clamp(40px,5vw,72px)">Take a slice of...</span><span class="g">The Pie</span></h2>
+   <h2 class="tt"><span class="s">a slice of</span><span class="g">The Pie</span></h2>
    <p>Working across a student-run agency, campus organizations and a client campaign has meant writing for very different audiences: small-business owners deciding whether to outsource, students deciding whether to show up, and Gen Z girls deciding whether budgeting is for them.</p>
    <p>The chart shows how the projects in this portfolio split across the kinds of work I do. Select a slice to see which projects sit in it.</p>
   </div>
@@ -299,11 +298,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   </div>
  </div>
 </section>
-<div class="stripes"></div>
+<div class="scallop" style="--from:var(--blush);--to:var(--paper)"></div>
 
 <section class="page" id="experience">
  <div class="wrap">
-  <h2 class="tt"><span class="s">My</span><span class="g">Experience</span></h2>
+  <h2 class="tt"><span class="s">my</span><span class="g">Experience</span></h2>
   <div class="exp">
    <div>
     <div class="job"><h3>Social and brand content</h3><p class="org">Boxer Marketing Group</p><ul><li>Create Instagram carousels, reels and static posts that match BMG's feed and red-and-cream branding.</li><li>Write LinkedIn captions and stat-driven posts on branding for small businesses.</li><li>Produce client testimonials and event recaps, including Boxer Connect.</li><li>Feature client brands such as Pacscape, Wedge and Cured, River City Northwest Mechanical and West Side Drain.</li></ul></div>
@@ -311,31 +310,34 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     <div class="job"><h3>Instagram content</h3><p class="org">Pacific University AMA and Boxer Business Group</p><ul><li>Designed the AMA-zing Week schedule and guest speaker promotions.</li><li>Created meeting and guest speaker recaps, including Dr. Kees Smeets' talk on sustainable consumers.</li></ul></div>
     <div class="job"><h3>Coursework</h3><p class="org">Pacific University</p><ul><li>Gen Z financial wellness campaign challenge: “Girlies on a Budget.”</li><li>Eccentric Performance company paper for MGMT 310, International Business.</li></ul></div>
    </div>
-   <div class="frame"><div class="screen"><img src="img/hired-4.webp" alt="We do a content shoot slide" style="aspect-ratio:9/16;object-fit:cover;width:100%"></div></div>
+   <div class="side"><div class="frame"><div class="screen" style="--sbg:#fdf8f4"><img src="img/hired-4.webp" alt="We do a content shoot slide" style="aspect-ratio:9/16;object-fit:contain;width:100%"></div></div></div>
   </div>
  </div>
 </section>
-<div class="stripes"></div>
+<div class="scallop" style="--from:var(--paper);--to:#4A0F1E"></div>
 
 <footer class="page connect" id="connect">
  <div class="wrap">
   <div class="conn">
-   <h2 class="tt"><span class="s">Let's</span><span class="g">Connect</span></h2>
-   <div class="links">
-    <a class="lk" href="mailto:rissalyn.hara@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3-8-5.3zM5.2 7 12 11.5 18.8 7H5.2z"/></svg><b>Email</b><span>rissalyn.hara@gmail.com</span></a>
-    <a class="lk" href="https://www.linkedin.com/in/rissalyn-hara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/></svg><b>LinkedIn</b><span>linkedin.com/in/rissalyn-hara</span></a>
+   <div>
+    <h2 class="tt"><span class="s">let's</span><span class="g">Connect</span></h2>
+    <p style="max-width:42ch;color:#ecd3d7">Have a brand that needs content, a campaign to plan, or a role I'd be a good fit for? I'd love to hear about it.</p>
+    <div class="links">
+     <a class="lk" href="mailto:rissalyn.hara@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3-8-5.3zM5.2 7 12 11.5 18.8 7H5.2z"/></svg><b>Email</b><span>rissalyn.hara@gmail.com</span></a>
+     <a class="lk" href="https://www.linkedin.com/in/rissalyn-hara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/></svg><b>LinkedIn</b><span>linkedin.com/in/rissalyn-hara</span></a>
+    </div>
    </div>
+   <button class="pol" data-photo="1"><img src="img/me-beach.webp" alt="Rissalyn on the beach in a floral dress"><span class="cap">talk soon!</span></button>
   </div>
-  <div class="pills" style="margin-top:44px"><span class="pill">Marketing</span><span class="pill">Social media</span><span class="pill">Content strategy</span><span class="pill">Campaigns</span><span class="pill">HubSpot</span></div>
   <p class="small">© 2026 Rissalyn Hara · Pacific University, Oregon. Client names appear for work I created content for.</p>
  </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Slide viewer">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
  <button class="lbb lbx" id="lbx" aria-label="Close">×</button>
- <button class="lbb lbp" id="lbp" aria-label="Previous slide">‹</button>
+ <button class="lbb lbp" id="lbp" aria-label="Previous">‹</button>
  <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
- <button class="lbb lbn" id="lbn" aria-label="Next slide">›</button>
+ <button class="lbb lbn" id="lbn" aria-label="Next">›</button>
 </div>
 
 <script>
@@ -345,20 +347,19 @@ const sets={
  plate:{t:"What if this wasn't on your plate anymore?",s:["What if this wasn't on your plate anymore?","You didn't start your business to worry about brand strategy or social media content.","We take marketing off your plate… strategically, consistently, and intentionally.","You focus on / We handle","Take marketing off your plate."]},
  girlies:{t:"5 Budget Strategies for the Girlies",s:["5 budget strategies for the girlies","Start here: the 50/30/20 rule","Strategy one: the Social Butterfly","Strategy two: the Homebody","Strategy three: the Big Dreamer","Strategy four: the Wellness Enthusiast","Strategy five: the “It” Girl","Which girlie are you?"]},
  speaker:{t:"Guest Speaker Recap",s:["The Psychology of the (Un)sustainable Consumer","“Humans are to thinking as cats are to water”","Sandwich bar and session photos"]},
- ama:{t:"AMA-zing Week 2026",s:["Five days of events, Oct 12–16"]}
+ ama:{t:"AMA-zing Week 2026",s:["Five days of events, Oct 12–16"]},
+ me:{t:"Rissa",s:["hi, I'm Rissa!","sunny side","game day","dessert first","slow days"],f:["me-headshot","me-beach","me-soccer","me-toast","me-garden"]}
 };
-const src=(k,i)=>`img/${k}-${i+1}.webp`;
+const src=(k,i)=>sets[k].f?`img/${sets[k].f[i]}.webp`:`img/${k}-${i+1}.webp`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const sections=[["intro","Introduction"],["work","My Work"],["girlies","Girlies on a Budget"],["pacscape","The Lead Pipeline"],["skills","Skills"],["pie","My Pie"],["experience","My Experience"],["connect","Let's Connect"]];
-document.getElementById("toc").innerHTML=sections.map(([id,n],i)=>`<li><a href="#${id}">${n}<span>${String(i+3).padStart(2,"0")}</span></a></li>`).join("");
+const sections=[["intro","About me","me-toast"],["work","My work","hired-1"],["girlies","Girlies","girlies-1"],["pacscape","Pipeline","hired-6"],["skills","Skills","hired-5"],["pie","The pie","plate-1"],["experience","Experience","me-soccer"],["connect","Say hi","me-beach"]];
+document.getElementById("highlights").innerHTML=sections.map(([id,n,im])=>`<a class="hl" href="#${id}"><span class="ring"><img src="img/${im}.webp" alt=""></span><span>${n}</span></a>`).join("");
 const navln=document.getElementById("navln");
-navln.innerHTML=sections.map(([id,n])=>`<a href="#${id}" data-id="${id}">${n.replace("My ","").replace("Girlies on a Budget","Girlies").replace("The Lead Pipeline","Pipeline")}</a>`).join("");
+navln.innerHTML=sections.map(([id,n])=>`<a href="#${id}" data-id="${id}">${n}</a>`).join("");
 const nav=document.getElementById("nav");
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navln.querySelectorAll("a").forEach(a=>a.classList.toggle("cur",a.dataset.id===e.target.id))}})},{rootMargin:"-45% 0px -50% 0px"});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)navln.querySelectorAll("a").forEach(a=>a.classList.toggle("cur",a.dataset.id===e.target.id))})},{rootMargin:"-45% 0px -50% 0px"});
 sections.forEach(([id])=>io.observe(document.getElementById(id)));
-const onScroll=()=>nav.classList.toggle("on",window.scrollY>window.innerHeight*.6);
-window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
 let lk="hired",li=0,lastF=null;
@@ -371,11 +372,11 @@ document.getElementById("lbp").addEventListener("click",()=>step(-1));
 document.getElementById("lbn").addEventListener("click",()=>step(1));
 lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
 document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
-document.querySelectorAll(".col img").forEach(im=>im.addEventListener("click",()=>openLb(im.dataset.k,+im.dataset.i)));
+document.querySelectorAll("[data-photo]").forEach(b=>b.addEventListener("click",()=>openLb("me",+b.dataset.photo)));
 
 const sbg={hired:"#fdf8f4",plate:"#a50000",girlies:"#ffffff",speaker:"#f1efea",ama:"#ffffff"};
 const phones=[["hired","BMG services","A 7-slide walkthrough tied together by one stitched line."],["plate","BMG brand voice","Taking marketing off a business owner's plate."],["girlies","Campaign creative","Five budget personalities for Gen Z girls."],["speaker","Event recap","Scrapbook recap of Dr. Kees Smeets' talk."],["ama","Event promo","One schedule for AMA-zing Week."]];
-document.getElementById("phones").innerHTML=phones.map(([k,h,p])=>{const n=sets[k].s.length;return `<div class="ph" data-k="${k}"><h3>${esc(h)}</h3><div class="frame"><div class="screen" style="--sbg:${sbg[k]}"><div class="track" tabindex="0" aria-label="${esc(sets[k].t)}">${sets[k].s.map((a,i)=>`<button data-i="${i}" aria-label="View slide ${i+1} full size"><img loading="lazy" src="${src(k,i)}" alt="${esc(a)}"></button>`).join("")}</div></div></div><div class="dots${n>5?" many":""}">${n>1?sets[k].s.map((_,i)=>`<button data-i="${i}" aria-label="Slide ${i+1}" aria-current="${i===0}"></button>`).join(""):""}</div><p>${esc(p)}</p></div>`}).join("");
+document.getElementById("phones").innerHTML=phones.map(([k,h,p])=>{const n=sets[k].s.length;return `<div class="ph" data-k="${k}"><h3>${esc(h)}</h3><div class="frame"><div class="screen" style="--sbg:${sbg[k]}"><div class="track" tabindex="0" aria-label="${esc(sets[k].t)}">${sets[k].s.map((a,i)=>`<button data-i="${i}" aria-label="View slide ${i+1} full size"><img loading="lazy" src="${src(k,i)}" alt="${esc(a)}"></button>`).join("")}</div></div></div><div class="dots">${n>1?sets[k].s.map((_,i)=>`<button data-i="${i}" aria-label="Slide ${i+1}" aria-current="${i===0}"></button>`).join(""):""}</div><p>${esc(p)}</p></div>`}).join("");
 document.querySelectorAll(".ph").forEach(ph=>{
  const k=ph.dataset.k,tr=ph.querySelector(".track"),dots=[...ph.querySelectorAll(".dots button")];
  const idx=()=>Math.round(tr.scrollLeft/tr.clientWidth);
@@ -386,14 +387,15 @@ document.querySelectorAll(".ph").forEach(ph=>{
 });
 
 const more=[
- {n:"More BMG",w:"Instagram, LinkedIn and reels",i:["“The Content Sandwich” carousel","“Brands we've brought to life” reel","“Brand Strategy in a Crowded World” map post","Wedge and Cured client testimonial","Boxer Connect event recap"]},
+ {n:"more BMG",w:"Instagram, LinkedIn and reels",i:["“The Content Sandwich” carousel","“Brands we've brought to life” reel","“Brand Strategy in a Crowded World” map post","Wedge and Cured client testimonial","Boxer Connect event recap"]},
  {n:"Pacscape",w:"Client campaign · HubSpot",i:["ZoomInfo prospect qualification","Bloqs forms into HubSpot with UTM fields","Cold, warm and hot lead tiers"],l:"#pacscape"},
  {n:"Eccentric",w:"MGMT 310 team project",i:["Company paper for our athletic footwear brand","Vision, mission, values and strategy"]}
 ];
 document.getElementById("more").innerHTML=more.map(m=>`<div class="panel"><div class="scr">${esc(m.n)}</div><div class="in"><p class="who2">${esc(m.w)}</p><ul>${m.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${m.l?`<p style="margin-top:10px"><a href="${m.l}" style="color:var(--script);font-weight:500">See the case study</a></p>`:""}</div></div>`).join("");
 
-document.getElementById("gstrip").innerHTML=sets.girlies.s.map((a,i)=>`<button data-i="${i}" aria-label="View ${esc(a)} full size"><img loading="lazy" src="${src("girlies",i)}" alt="${esc(a)}"></button>`).join("");
-document.getElementById("gstrip").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openLb("girlies",+b.dataset.i)});
+const gs=document.getElementById("gstrip");
+gs.innerHTML=sets.girlies.s.map((a,i)=>`<button data-i="${i}" aria-label="View ${esc(a)} full size"><img loading="lazy" src="${src("girlies",i)}" alt="${esc(a)}"></button>`).join("");
+gs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)openLb("girlies",+b.dataset.i)});
 
 const personas=[
  {n:"The Social Butterfly",v:[50,35,15],d:"Extra room for going out with friends while her savings still grow."},
@@ -434,16 +436,36 @@ const pieData=[
 ];
 const total=pieData.reduce((s,d)=>s+d.p.length,0);
 const raw=pieData.map(d=>d.p.length/total*100),pcts=raw.map(Math.floor);let left=100-pcts.reduce((a,b)=>a+b,0);raw.map((r,i)=>[r-Math.floor(r),i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>pcts[i]++);
-let a0=-Math.PI/2,sel=0;
+let a0=-Math.PI/2;
 const svg=document.getElementById("pfig");
-svg.innerHTML=pieData.map((d,i)=>{const a=d.p.length/total*Math.PI*2,a1=a0+a,r=100,x0=r*Math.cos(a0),y0=r*Math.sin(a0),x1=r*Math.cos(a1),y1=r*Math.sin(a1),mid=a0+a/2,lx=62*Math.cos(mid),ly=62*Math.sin(mid),pct=pcts[i];const s=`<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${a>Math.PI?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${d.c}" data-i="${i}" tabindex="0" role="button" aria-label="${d.n}, ${pct}%"></path><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Bodoni Moda,serif" font-size="13" pointer-events="none">${pct}%</text>`;a0=a1;return s}).join("");
+svg.innerHTML=pieData.map((d,i)=>{const a=d.p.length/total*Math.PI*2,a1=a0+a,r=100,x0=r*Math.cos(a0),y0=r*Math.sin(a0),x1=r*Math.cos(a1),y1=r*Math.sin(a1),mid=a0+a/2,lx=62*Math.cos(mid),ly=62*Math.sin(mid);const s=`<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${a>Math.PI?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${d.c}" data-i="${i}" tabindex="0" role="button" aria-label="${d.n}, ${pcts[i]}%"></path><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Bodoni Moda,serif" font-size="13" pointer-events="none">${pcts[i]}%</text>`;a0=a1;return s}).join("");
 const pk=document.getElementById("pkeys"),pl=document.getElementById("plist");
 pk.innerHTML=pieData.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><i style="background:${d.c}"></i>${d.n}</button>`).join("");
-function pick(i){sel=i;svg.querySelectorAll("path").forEach(p=>p.classList.toggle("on",+p.dataset.i===i));pk.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));const d=pieData[i];pl.innerHTML=`<h3>${d.n} · ${d.p.length} of ${total} projects</h3><ul>${d.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}
+function pick(i){svg.querySelectorAll("path").forEach(p=>p.classList.toggle("on",+p.dataset.i===i));pk.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));const d=pieData[i];pl.innerHTML=`<h3>${d.n} · ${d.p.length} of ${total} projects</h3><ul>${d.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}
 svg.addEventListener("click",e=>{const p=e.target.closest("path");if(p)pick(+p.dataset.i)});
 svg.addEventListener("keydown",e=>{const p=e.target.closest("path");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+p.dataset.i)}});
 pk.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.i)});
 pick(0);
+
+/* the stitched thread: a wavy line of stitches sewn down the page, revealed as you scroll */
+const th=document.getElementById("thread");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let len=0,rv=null,lastH=0,lastW=0;
+function sew(){
+ const W=document.documentElement.clientWidth,H=document.body.scrollHeight;
+ if(W===lastW&&Math.abs(H-lastH)<4)return;lastW=W;lastH=H;
+ th.setAttribute("viewBox",`0 0 ${W} ${H}`);th.style.height=H+"px";
+ const amp=Math.min(W*.44,560),cx=W/2,stepY=Math.min(760,Math.max(560,innerHeight*.8));
+ let d=`M ${(cx-amp*.95).toFixed(0)} 0`,y=0,side=1;
+ while(y<H){const ny=Math.min(H,y+stepY);d+=` C ${(cx+side*amp).toFixed(0)} ${(y+stepY*.35).toFixed(0)}, ${(cx+side*amp).toFixed(0)} ${(ny-stepY*.35).toFixed(0)}, ${(cx-side*amp*.2).toFixed(0)} ${ny.toFixed(0)}`;y=ny;side=-side}
+ th.innerHTML=`<defs><mask id="reveal" maskUnits="userSpaceOnUse"><path id="rv" d="${d}" stroke="#fff" stroke-width="30" fill="none"/></mask></defs><g mask="url(#reveal)" stroke="#7B1F33" fill="none" stroke-linecap="round" opacity=".3"><path d="${d}" stroke-width="2"/><path d="${d}" stroke-width="13" stroke-dasharray="2 9"/></g>`;
+ rv=th.querySelector("#rv");len=rv.getTotalLength();rv.style.strokeDasharray=len;prog();
+}
+function prog(){if(!rv)return;const max=document.body.scrollHeight-innerHeight;const p=reduce?1:Math.min(1,(scrollY+innerHeight*.9)/(max+innerHeight*.9));rv.style.strokeDashoffset=len*(1-p)}
+const onScroll=()=>{nav.classList.toggle("on",scrollY>innerHeight*.6);prog()};
+addEventListener("scroll",onScroll,{passive:true});
+const ro=new ResizeObserver(()=>sew());ro.observe(document.body);
+onScroll();
 }
 </script>
 </body>
