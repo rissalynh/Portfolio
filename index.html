@@ -114,6 +114,12 @@ footer{background:var(--wine);color:#E6D7D1}
 footer h2{font-size:clamp(30px,5vw,56px);--sc:#d9a9ae;max-width:16ch}
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:end}
 .small{font-size:14px;margin-top:28px;color:#d9bfc2}
+.contact{display:grid;gap:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#E6D7D1;color:#4A0F1E;font-weight:600;text-decoration:none;border:1.5px solid #E6D7D1}
+.btn.alt{background:transparent;color:#E6D7D1}
+.btn:hover,.btn:focus-visible{background:#fff;color:#4A0F1E;outline:none}
+.addr{font-size:15px;color:#d9bfc2;overflow-wrap:anywhere}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(18,16,18,.92);display:none;align-items:center;justify-content:center;padding:16px}
 .lb.open{display:flex}
 .lb figure{margin:0;display:grid;gap:12px;justify-items:center;max-height:100%}
@@ -220,7 +226,10 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;a
 
 <footer class="band" id="contact">
  <div class="wrap">
-  <div class="row"><h2><span class="scr">Let's</span>make something worth saving</h2><p>Rissalyn Hara<br>Pacific University, Oregon</p></div>
+  <div class="row"><h2><span class="scr">Let's</span>make something worth saving</h2>
+   <div class="contact"><p>Rissalyn Hara<br>Pacific University, Oregon</p>
+    <div class="cta"><a class="btn" href="mailto:rissalyn.hara@gmail.com">Email me</a><a class="btn alt" href="https://www.linkedin.com/in/rissalyn-hara" target="_blank" rel="noopener">LinkedIn</a></div>
+    <p class="addr">rissalyn.hara@gmail.com<br>linkedin.com/in/rissalyn-hara</p></div></div>
   <p class="small">© 2026 Rissalyn Hara. Client names appear for work I created content for.</p>
  </div>
 </footer>
