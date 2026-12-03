@@ -100,6 +100,12 @@ nav a.cur,nav a:hover{border-color:#E6D7D1}
 .panel .scr{font:400 clamp(30px,3.2vw,40px)/1.4 "Great Vibes",cursive;color:var(--script);padding:4px 12px 6px}
 .panel ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px}
 .panel .who2{font-size:14px;color:var(--mute)}
+.reel{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;border-radius:16px;background:var(--wine);color:#E6D7D1;text-decoration:none;min-height:56px}
+.reel:hover{filter:brightness(1.15)}
+.reel .play{width:36px;height:36px;border-radius:50%;background:#E6D7D1;flex:none;position:relative}
+.reel .play::after{content:"";position:absolute;left:14px;top:10px;border-style:solid;border-width:8px 0 8px 12px;border-color:transparent transparent transparent #4A0F1E}
+.reel b{display:block;font-weight:500}
+.reel small{font-size:13px;color:#d9bfc2}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;align-items:start}
 .facts{display:grid;gap:10px;margin-top:20px}
 .facts div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding-top:10px}
@@ -193,7 +199,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   </div>
   <div class="snaps">
    <button class="pol p1" data-photo="0"><img src="img/me-headshot.webp" alt="Rissalyn Hara, seated portrait"><span class="cap">Hi, I'm Rissa!</span></button>
-   <button class="pol p2" data-photo="1"><img src="img/me-beach.webp" alt="Rissalyn on the beach in a floral dress"><span class="cap">Sunny Side</span></button>
+   <button class="pol p2" data-photo="1"><img src="img/me-beach.webp" alt="Rissalyn on the beach in a floral dress"><span class="cap">808 Born and Raised</span></button>
   </div>
  </div>
 </header>
@@ -217,7 +223,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   </div>
   <div class="board">
    <button class="pol b1" data-photo="2"><img src="img/me-soccer.webp" alt="Rissalyn on the soccer field in a Pacific Soccer shirt"><span class="cap">Game Day</span></button>
-   <button class="pol b2" data-photo="3"><img src="img/me-toast.webp" alt="Rissalyn with a honey toast dessert"><span class="cap">Dessert First</span></button>
+   <button class="pol b2" data-photo="3"><img src="img/me-toast.webp" alt="Rissalyn with a honey toast dessert"><span class="cap">Sweet Tooth</span></button>
    <button class="pol b3" data-photo="4"><img src="img/me-garden.webp" alt="Rissalyn under a wooden gate in a garden"><span class="cap">Slow Days</span></button>
   </div>
  </div>
@@ -307,7 +313,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
    <div>
     <div class="job"><h3>Marketing Director · Engagement and Analytics Manager</h3><p class="org">Boxer Marketing Group · Dec 2025 – Present</p><ul><li>Helped found BMG, a self-sustaining student-led marketing agency, and led its March launch: targeted 1,000 businesses through HubSpot for 100 attendees and drew 75+.</li><li>Run the BMG Instagram, posting consistently three times a week since September 2026 with one clear brand voice.</li><li>Designed lead source tracking with CRM properties for campaign, source and click ID data, and set up SPF, DKIM and DMARC for newsletter delivery.</li><li>Coordinated a shared tracking plan across teams and a successful lead path test before launch.</li></ul></div>
     <div class="job"><h3>Digital Innovation College Intern</h3><p class="org">HawaiiUSA Federal Credit Union · May – Aug 2026</p><ul><li>Wrote a white paper on silent attrition: what it is, how to spot it, and why it matters to HawaiiUSA.</li><li>Used Power Query in Excel to clean and analyze a 100,000-member sample.</li><li>Built a silent attrition phases matrix, 4 attrition personas and 4 customer journey maps for executive leadership.</li></ul></div>
-    <div class="job"><h3>Social Media Marketing Intern</h3><p class="org">PhasesHawaii · May 2026 – Present</p><ul><li>Supported product marketing campaigns for several new launches.</li><li>Contributed to a 28k-view reel, one of the most-viewed on the brand's social media.</li><li>Modeled for the brand in new launches.</li></ul></div>
+    <div class="job"><h3>Social Media Marketing Intern</h3><p class="org">PhasesHawaii · May 2026 – Present</p><ul><li>Designed, marketed and sold my own line of hair clips.</li><li>Supported product marketing campaigns for several new launches.</li><li>Contributed to a 28k-view reel, one of the most-viewed on the brand's social media (<a href="https://www.instagram.com/phaseshawaii/reel/Da7Lve5OEs7/" target="_blank" rel="noopener" style="color:var(--script)">watch it here</a>).</li><li>Modeled for the brand in new launches.</li></ul></div>
+    <div class="job"><h3>Pokémon Side Business</h3><p class="org">808_tandemart</p><ul><li>Co-run a Pokémon side business and manage our social media accounts.</li></ul></div>
     <div class="job"><h3>VP of Marketing</h3><p class="org">American Marketing Association, Pacific University · Oct 2025 – Present</p><ul><li>Previously VP of Recruitment and Engagement.</li><li>Led Boxer Network, connecting Pacific students with recruiters from 30 companies, and ran event emails through HubSpot CRM.</li><li>Created AMA Instagram content, including AMA-zing Week and guest speaker recaps.</li></ul></div>
     <div class="job"><h3>Leadership Through Technology Intern</h3><p class="org">Pacific University Athletics · Sep – Nov 2025</p><ul><li>Built a sponsorship playbook with halftime events, a sponsorship program and a Fan of the Month initiative.</li><li>Created a go-to-market and outreach plan for Forest Grove and Hillsboro businesses, and closed a sponsor for the 2025–26 basketball season.</li></ul></div>
     <div class="job"><h3>Varsity Student-Athlete</h3><p class="org">Pacific University Women's Soccer · 2024 – 2026</p><ul><li>Three collegiate seasons in the Northwest Conference, with 20+ hours a week of practice, travel and competition in season.</li><li>2024 All-NWC Honorable Mention; 2026 All-NWC Athlete of the Week.</li></ul></div>
@@ -352,7 +359,7 @@ const sets={
  girlies:{t:"5 Budget Strategies for the Girlies",s:["5 budget strategies for the girlies","Start here: the 50/30/20 rule","Strategy one: the Social Butterfly","Strategy two: the Homebody","Strategy three: the Big Dreamer","Strategy four: the Wellness Enthusiast","Strategy five: the “It” Girl","Which girlie are you?"]},
  speaker:{t:"Guest Speaker Recap",s:["The Psychology of the (Un)sustainable Consumer","“Humans are to thinking as cats are to water”","Sandwich bar and session photos"]},
  ama:{t:"AMA-zing Week 2026",s:["Five days of events, Oct 12–16"]},
- me:{t:"Rissa",s:["Hi, I'm Rissa!","Sunny Side","Game Day","Dessert First","Slow Days"],f:["me-headshot","me-beach","me-soccer","me-toast","me-garden"]}
+ me:{t:"Rissa",s:["Hi, I'm Rissa!","808 Born and Raised","Game Day","Sweet Tooth","Slow Days"],f:["me-headshot","me-beach","me-soccer","me-toast","me-garden"]}
 };
 const src=(k,i)=>sets[k].f?`img/${sets[k].f[i]}.webp`:`img/${k}-${i+1}.webp`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -392,13 +399,14 @@ document.querySelectorAll(".ph").forEach(ph=>{
 
 const more=[
  {n:"More BMG",w:"Instagram · 3 posts a week since Sep 2026",i:["“The Content Sandwich” carousel","“Brands we've brought to life” reel","Wedge and Cured client testimonial","BMG launch event: targeted 1,000 businesses through HubSpot, 75+ attended"]},
- {n:"PhasesHawaii",w:"Social media marketing intern",i:["Product launch campaigns for new releases","Disney Kuiki claw clip reel: 28k views, one of the brand's most-viewed","Modeled for several launches"]},
+ {n:"PhasesHawaii",w:"Social media marketing intern",i:["Designed, marketed and sold my own line of hair clips","Disney Kuiki claw clip reel: 28k views, one of the brand's most-viewed","Product launch campaigns and modeling for new releases"],v:"https://www.instagram.com/phaseshawaii/reel/Da7Lve5OEs7/"},
+ {n:"808_tandemart",w:"Side business · Pokémon",i:["Co-run a Pokémon side business","Manage our social media accounts"]},
  {n:"Pacscape",w:"Client project · HubSpot",i:["Lead source tracking with CRM properties","SPF, DKIM and DMARC for the newsletter","Cold, warm and hot lead tiers"],l:"#pacscape"},
  {n:"HawaiiUSA",w:"Digital innovation intern · silent attrition",i:["White paper defining silent attrition","Power Query analysis of a 100,000-member sample","4 attrition personas and 4 customer journey maps"]},
  {n:"Pacific Athletics",w:"Leadership Through Technology intern",i:["Sponsorship playbook and go-to-market plan","Fan of the Month landing page and QR code","Closed a sponsor for the 2025–26 basketball season"]},
  {n:"Eccentric Performance",w:"Capstone · BSG simulation",i:["Our team's athletic footwear company in the Business Strategy Game (BSG)"]}
 ];
-document.getElementById("more").innerHTML=more.map(m=>`<div class="panel"><div class="scr">${esc(m.n)}</div><div class="in"><p class="who2">${esc(m.w)}</p><ul>${m.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${m.l?`<p style="margin-top:10px"><a href="${m.l}" style="color:var(--script);font-weight:500">See the project</a></p>`:""}</div></div>`).join("");
+document.getElementById("more").innerHTML=more.map(m=>`<div class="panel"><div class="scr">${esc(m.n)}</div><div class="in"><p class="who2">${esc(m.w)}</p><ul>${m.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${m.l?`<p style="margin-top:10px"><a href="${m.l}" style="color:var(--script);font-weight:500">See the project</a></p>`:""}${m.v?`<a class="reel" href="${m.v}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Watch the reel</b><small>28k views on Instagram</small></span></a>`:""}</div></div>`).join("");
 
 const gs=document.getElementById("gstrip");
 gs.innerHTML=sets.girlies.s.map((a,i)=>`<button data-i="${i}" aria-label="View ${esc(a)} full size"><img loading="lazy" src="${src("girlies",i)}" alt="${esc(a)}"></button>`).join("");
@@ -436,9 +444,9 @@ route.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retu
 show();
 
 const pieData=[
- {n:"Social content",c:"#7B1F33",p:["You hired us just to post, but…","What if this wasn't on your plate anymore?","BMG Instagram, 3 posts a week","PhasesHawaii 28k-view reel"]},
+ {n:"Social content",c:"#7B1F33",p:["You hired us just to post, but…","What if this wasn't on your plate anymore?","BMG Instagram, 3 posts a week","PhasesHawaii 28k-view reel","808_tandemart socials"]},
  {n:"Events",c:"#9C6B6F",p:["Guest speaker recap","AMA-zing Week 2026","Boxer Network recruiter event","BMG launch event"]},
- {n:"Strategy",c:"#4A0F1E",p:["Girlies on a Budget","Pacific Athletics sponsorship playbook","Eccentric Performance (capstone)"]},
+ {n:"Strategy",c:"#4A0F1E",p:["Girlies on a Budget","My own hair clip line","Pacific Athletics sponsorship playbook","Eccentric Performance (capstone)"]},
  {n:"Data and CRM",c:"#c9a5a6",p:["Pacscape Washington lead pipeline","HawaiiUSA silent attrition analysis"]}
 ];
 const total=pieData.reduce((s,d)=>s+d.p.length,0);
