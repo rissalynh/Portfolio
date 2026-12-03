@@ -64,7 +64,9 @@ nav a.cur,nav a:hover{border-color:#E6D7D1}
 .highlights::-webkit-scrollbar{display:none}
 .hl{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;width:92px}
 .hl .ring{width:84px;height:84px;border-radius:50%;padding:3px;background:conic-gradient(#7B1F33,#9C6B6F,#E6D7D1,#7B1F33);transition:transform .2s}
-.hl .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--paper)}
+.hl .ico{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;border:3px solid var(--paper);background:radial-gradient(circle at 35% 30%,light-dark(#fbf3f1,#3a2328),light-dark(#e8d3cd,#241a1c))}
+.hl .ico svg{width:34px;height:34px;fill:none;stroke:var(--script);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hl:nth-child(even) .ring{background:conic-gradient(#9C6B6F,#4A0F1E,#E6D7D1,#9C6B6F)}
 .hl span{font-size:14px;text-align:center;line-height:1.3}
 .hl:hover .ring,.hl:focus-visible .ring{transform:scale(1.07)}
 .hl:focus-visible{outline:none}
@@ -106,6 +108,9 @@ nav a.cur,nav a:hover{border-color:#E6D7D1}
 .reel .play{width:36px;height:36px;border-radius:50%;background:#E6D7D1;flex:none;position:relative}
 .reel .play::after{content:"";position:absolute;left:14px;top:10px;border-style:solid;border-width:8px 0 8px 12px;border-color:transparent transparent transparent #4A0F1E}
 .reel b{display:block;font-weight:500}
+.reel .play.ig{display:grid;place-items:center}
+.reel .play.ig::after{display:none}
+.reel .play.ig svg{width:22px;height:22px;fill:none;stroke:#4A0F1E;stroke-width:1.8}
 .reel small{font-size:13px;color:#d9bfc2}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;align-items:start}
 .facts{display:grid;gap:10px;margin-top:20px}
@@ -359,7 +364,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   <h2 class="tt"><span class="s">My</span><span class="g">Experience</span></h2>
   <div class="exp">
    <div>
-    <div class="job"><h3>Marketing Director · Engagement and Analytics Manager</h3><p class="org">Boxer Marketing Group · Dec 2025 – Present</p><ul><li>Helped found BMG, a self-sustaining student-led marketing agency, and led its March launch: targeted 1,000 businesses through HubSpot for 100 attendees and drew 75+.</li><li>Run the BMG Instagram, posting consistently three times a week since September 2026 with one clear brand voice.</li><li>Pacscape Washington ad campaign: built target forms and hidden fields that capture campaign, source and click ID data, and set up SPF, DKIM and DMARC for newsletter delivery.</li><li>Osprey ZoomInfo campaign: an Oregon pilot that organizes about 850 ZoomInfo prospects, builds a customer look-alike profile and plans a three-touch email sequence in HubSpot.</li><li>Coordinated a shared tracking plan across teams and a successful lead path test before launch.</li></ul></div>
+    <div class="job"><h3>Marketing Director · Engagement and Analytics Manager</h3><p class="org">Boxer Marketing Group · Dec 2025 – Present</p><ul><li>Helped found BMG, a self-sustaining student-led marketing agency, and led its March launch: targeted 1,000 businesses through HubSpot for 100 attendees and drew 75+.</li><li>Ran the BMG Instagram (<a href="https://www.instagram.com/boxermarketinggroup/" target="_blank" rel="noopener" style="color:var(--script)">@boxermarketinggroup</a>), posting consistently three times a week from September to December 2026 with one clear brand voice.</li><li>Pacscape Washington ad campaign: built target forms and hidden fields that capture campaign, source and click ID data, and set up SPF, DKIM and DMARC for newsletter delivery.</li><li>Osprey ZoomInfo campaign: an Oregon pilot that organizes about 850 ZoomInfo prospects, builds a customer look-alike profile and plans a three-touch email sequence in HubSpot.</li><li>Coordinated a shared tracking plan across teams and a successful lead path test before launch.</li></ul></div>
     <div class="job"><h3>Digital Innovation College Intern</h3><p class="org">HawaiiUSA Federal Credit Union · May – Aug 2026</p><ul><li>Wrote a white paper on silent attrition: what it is, how to spot it, and why it matters to HawaiiUSA.</li><li>Used Power Query in Excel to clean and analyze a 100,000-member sample.</li><li>Built a silent attrition phases matrix, 4 attrition personas and 4 customer journey maps for executive leadership.</li></ul></div>
     <div class="job"><h3>Social Media Marketing Intern</h3><p class="org">PhasesHawaii · May 2026 – Present</p><ul><li>Designed, marketed and sold my own line of hair clips.</li><li>Supported product marketing campaigns for several new launches.</li><li>Contributed to a 28k-view reel, one of the most-viewed on the brand's social media (<a href="https://www.instagram.com/phaseshawaii/reel/Da7Lve5OEs7/" target="_blank" rel="noopener" style="color:var(--script)">watch it here</a>).</li><li>Modeled for the brand in new launches.</li></ul></div>
     <div class="job"><h3>Pokémon Side Business</h3><p class="org">808_tandemart</p><ul><li>Co-run a Pokémon side business and manage our social media accounts (<a href="https://www.instagram.com/808_tandemart/" target="_blank" rel="noopener" style="color:var(--script)">@808_tandemart</a>).</li></ul></div>
@@ -414,8 +419,18 @@ const sets={
 const src=(k,i)=>sets[k].f?`img/${sets[k].f[i]}.webp`:`img/${k}-${i+1}.webp`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const sections=[["intro","About me","me-toast"],["work","My work","hired-1"],["ama","AMA","ama-1"],["girlies","Girlies","girlies-1"],["pacscape","Pipeline","hired-6"],["skills","Skills","hired-5"],["pie","The pie","plate-1"],["experience","Experience","me-flag"],["connect","Say hi","me-beach"]];
-document.getElementById("highlights").innerHTML=sections.map(([id,n,im])=>`<a class="hl" href="#${id}"><span class="ring"><img src="img/${im}.webp" alt=""></span><span>${n}</span></a>`).join("");
+const ICON={
+ me:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ work:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5.5h3M10 18.5h4"/>',
+ ama:'<path d="M3 10v4l11 5V5L3 10z"/><path d="M14 8.5a4 4 0 0 1 0 7M6 14.5l1.5 5h3l-1.2-4"/>',
+ girlies:'<path d="M5 11c0-3 3.1-5 7-5s7 2 7 5-2 5-4 5.8V19h-2.5v-1.5h-1V19H9v-2.2C6.6 15.8 5 13.8 5 11z"/><circle cx="15.5" cy="10" r=".6"/><path d="M19 11h1.5M10 7.5l1-2h2"/>',
+ pipe:'<path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/>',
+ skills:'<path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.8-.7L12 3z"/>',
+ pie:'<path d="M12 3v9h9a9 9 0 1 1-9-9z"/><path d="M15 2.6A9 9 0 0 1 21.4 9H15V2.6z"/>',
+ exp:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18"/>',
+ hi:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/>'};
+const sections=[["intro","About me","me"],["work","My work","work"],["ama","AMA","ama"],["girlies","Girlies","girlies"],["pacscape","Pipeline","pipe"],["skills","Skills","skills"],["pie","The pie","pie"],["experience","Experience","exp"],["connect","Say hi","hi"]];
+document.getElementById("highlights").innerHTML=sections.map(([id,n,ic])=>`<a class="hl" href="#${id}"><span class="ring"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg></span></span><span>${n}</span></a>`).join("");
 const navln=document.getElementById("navln");
 navln.innerHTML=sections.map(([id,n])=>`<a href="#${id}" data-id="${id}">${n}</a>`).join("");
 const nav=document.getElementById("nav");
@@ -449,16 +464,16 @@ document.querySelectorAll(".ph").forEach(ph=>{
 });
 
 const more=[
- {n:"More BMG",w:"Instagram · Marketing Director",i:["Consistent posting, three times a week since September 2026","A balanced mix of carousels, reels and static posts","Every post built on BMG's brand strategy and mission","One consistent look and voice across the whole feed"]},
+ {n:"More BMG",w:"Instagram · Marketing Director",ig:{u:"https://www.instagram.com/boxermarketinggroup/",b:"Follow @boxermarketinggroup",s:"My posts: Sept. – Dec. 2026"},i:["Consistent posting, three times a week from September to December 2026","A balanced mix of carousels, reels and static posts","Every post built on BMG's brand strategy and mission","One consistent look and voice across the whole feed"]},
  {n:"PhasesHawaii",w:"Social media marketing intern",i:["Designed, marketed and sold my own line of hair clips","Disney Kuiki claw clip reel: 28k views, one of the brand's most-viewed","Product launch campaigns and modeling for new releases"],v:"https://www.instagram.com/phaseshawaii/reel/Da7Lve5OEs7/"},
- {n:"808_tandemart",w:"Side business · Pokémon",i:["Co-run a Pokémon side business","Manage our social media accounts"],ig:"https://www.instagram.com/808_tandemart/"},
+ {n:"808_tandemart",w:"Side business · Pokémon",i:["Co-run a Pokémon side business","Manage our social media accounts"],ig:{u:"https://www.instagram.com/808_tandemart/",b:"Follow @808_tandemart",s:"Our Pokémon socials on Instagram"}},
  {n:"Pacscape WA",w:"Client ad campaign · HubSpot",i:["Target forms and hidden fields for ad tracking","Campaign, source and click ID data in the CRM","SPF, DKIM and DMARC for the newsletter"],l:"#pacscape"},
  {n:"Osprey ZoomInfo",w:"Client prospect campaign · Oregon pilot",i:["About 850 ZoomInfo records organized and deduplicated","Customer look-alike profile and prospect ranking","Three-touch, sector-specific email sequence in HubSpot"],l:"#pacscape"},
  {n:"HawaiiUSA",w:"Digital innovation intern · silent attrition",i:["White paper defining silent attrition","Power Query analysis of a 100,000-member sample","4 attrition personas and 4 customer journey maps"]},
  {n:"Pacific Athletics",w:"Leadership Through Technology intern",i:["Sponsorship playbook and go-to-market plan","Fan of the Month landing page and QR code","Closed a sponsor for the 2025–26 basketball season"],l:"#sponsorship",lt:"See the playbook"},
  {n:"Eccentric Performance",w:"Capstone · BSG simulation",i:["Our team's athletic footwear company in the Business Strategy Game (BSG)"]}
 ];
-document.getElementById("more").innerHTML=more.map(m=>`<div class="panel"><div class="scr">${esc(m.n)}</div><div class="in"><p class="who2">${esc(m.w)}</p><ul>${m.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${m.l?`<p style="margin-top:10px"><a href="${m.l}" style="color:var(--script);font-weight:500">${m.lt||"See the project"}</a></p>`:""}${m.ig?`<p style="margin-top:10px"><a href="${m.ig}" target="_blank" rel="noopener" style="color:var(--script);font-weight:500">Visit @808_tandemart on Instagram</a></p>`:""}${m.v?`<a class="reel" href="${m.v}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Watch the reel</b><small>28k views on Instagram</small></span></a>`:""}</div></div>`).join("");
+document.getElementById("more").innerHTML=more.map(m=>`<div class="panel"><div class="scr">${esc(m.n)}</div><div class="in"><p class="who2">${esc(m.w)}</p><ul>${m.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${m.l?`<p style="margin-top:10px"><a href="${m.l}" style="color:var(--script);font-weight:500">${m.lt||"See the project"}</a></p>`:""}${m.ig?`<a class="reel" href="${m.ig.u}" target="_blank" rel="noopener"><span class="play ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".9"/></svg></span><span><b>${esc(m.ig.b)}</b><small>${esc(m.ig.s)}</small></span></a>`:""}${m.v?`<a class="reel" href="${m.v}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Watch the reel</b><small>28k views on Instagram</small></span></a>`:""}</div></div>`).join("");
 
 const gs=document.getElementById("gstrip");
 gs.innerHTML=sets.girlies.s.map((a,i)=>`<button data-i="${i}" aria-label="View ${esc(a)} full size"><img loading="lazy" src="${src("girlies",i)}" alt="${esc(a)}"></button>`).join("");
