@@ -78,9 +78,9 @@ nav a.cur,nav a:hover{border-color:#E6D7D1}
 .b1{left:0;top:0;transform:rotate(-5deg)}
 .b2{right:0;top:70px;transform:rotate(4deg)}
 .b3{left:12%;bottom:0;transform:rotate(3deg)}
-.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts3{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:12px;margin-top:26px}
 .facts3 div{background:var(--card);border-radius:18px;padding:14px;border:1.5px solid var(--line)}
-.facts3 b{display:block;font:600 clamp(22px,2.2vw,27px)/1.2 "Bodoni Moda",Georgia,serif;color:var(--script);margin-bottom:4px}
+.facts3 b{display:block;white-space:nowrap;font:600 clamp(19px,1.8vw,24px)/1.2 "Bodoni Moda",Georgia,serif;color:var(--script);margin-bottom:4px}
 .facts3 span{font-size:14px;color:var(--mute)}
 .phones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,2vw,26px);position:relative}
 .ph{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -101,6 +101,7 @@ nav a.cur,nav a:hover{border-color:#E6D7D1}
 .panel{background:var(--tan);border-radius:28px;padding:10px;display:flex;flex-direction:column}
 .panel .in{background:var(--card);border-radius:20px;padding:20px 22px;flex:1}
 .panel .scr{font:400 clamp(30px,3.2vw,40px)/1.4 "Great Vibes",cursive;color:var(--script);padding:4px 12px 6px}
+.panel>.scr+.in{margin-top:0}
 .panel ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px}
 .panel .who2{font-size:14px;color:var(--mute)}
 .reel{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;border-radius:16px;background:var(--wine);color:#E6D7D1;text-decoration:none;min-height:56px}
@@ -185,6 +186,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .connect .totop a{background:#5a1828;border-color:#7a3446;color:#E6D7D1}
 .feat2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 40px;align-items:center;margin-top:56px;background:var(--blush);border-radius:28px;padding:clamp(18px,3vw,32px)}
 .feat2 h3{font-size:clamp(24px,2.6vw,32px);margin:6px 0 10px}
+.feat2{padding-top:58px}
 .feat2 .strip{margin-top:0}
 .feat2 .strip button{flex-basis:clamp(150px,30%,220px)}
 .amag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
@@ -196,6 +198,28 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .amapics .pol img{object-fit:contain;background:#fff}
 .a1{transform:rotate(-3deg)}
 .a2{transform:rotate(3deg);margin-top:30px}
+.hd{display:flex;flex-direction:column-reverse;gap:2px;padding:4px 6px 6px 12px}
+.hd .scr{padding:0}
+.sks{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;padding-top:4px}
+.sk{font:500 12px/1 Jost,sans-serif;letter-spacing:.02em;white-space:nowrap;padding:6px 10px;border-radius:999px;background:var(--wine);color:#E6D7D1}
+.toprow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.ph .sk{margin-top:-4px}
+.feat2{position:relative}
+.feat2 .sks{position:absolute;top:16px;right:16px;padding:0}
+.funnel{display:grid;gap:12px;margin-top:6px}
+.fr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;padding:6px 8px;border-radius:14px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:56px}
+.fr:hover{background:var(--card)}
+.fr[aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--script)}
+.fr .lab{font-weight:500}
+.fr .lab small{display:block;font-weight:300;color:var(--mute);font-size:13px}
+.fr .bar{display:flex;align-items:center;gap:10px}
+.fr .bar i{display:block;height:34px;border-radius:8px;background:linear-gradient(90deg,#7B1F33,#9C6B6F);transition:width .6s ease;min-width:6px}
+.fr .bar b{font:600 20px "Bodoni Moda",serif;white-space:nowrap}
+.lstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.lstats div{background:var(--card);border-radius:18px;padding:14px;border:1.5px solid var(--line)}
+.lstats b{display:block;font:600 28px/1.1 "Bodoni Moda",serif;color:var(--script)}
+.lstats span{font-size:14px;color:var(--mute)}
+.ldet{margin-top:16px}
 .ctabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .cdesc{color:var(--mute);margin:0 0 18px;max-width:70ch;font-size:15px}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(18,16,18,.93);display:none;align-items:center;justify-content:center;padding:16px}
@@ -208,7 +232,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 @media(max-width:1100px){.phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(200px,42%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.ph{scroll-snap-align:center}.bring{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.highlights{justify-content:flex-start}}
 @media(max-width:1000px){.amacards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.amag,.feat2,.hgrid,.who,.two,.pie,.conn,.exp{grid-template-columns:minmax(0,1fr)}.snaps{min-height:470px;max-width:420px;width:100%;margin:0 auto}.board{min-height:760px;max-width:460px;width:100%;margin:0 auto}.exp .side{display:none}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.route::before{display:none}.tiers{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
-@media(max-width:560px){.phones{grid-auto-columns:72%}.bring{grid-template-columns:minmax(0,1fr)}.links,.facts3{grid-template-columns:minmax(0,1fr)}.board{min-height:560px}.lbp,.lbn{top:auto;bottom:14px}}
+@media(max-width:560px){.phones{grid-auto-columns:72%}.bring{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:minmax(0,1fr)}.board{min-height:560px}.lbp,.lbn{top:auto;bottom:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -246,7 +270,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
    <p>I'm Rissalyn Hara, a marketing student from Hawai'i finishing my BBA in Marketing at Pacific University in Oregon. I helped found Boxer Marketing Group, our student-led marketing agency, where I now run social media as Marketing Director and handle CRM and tracking as Engagement and Analytics Manager.</p>
    <p>I'm an inquisitive learner who loves both sides of marketing: the content people save and share, and the data that shows who they are. That has taken me from a 28k-view reel at PhasesHawaii to analyzing a 100,000-member sample at HawaiiUSA Federal Credit Union.</p>
    <p>I also played three seasons of collegiate soccer for Pacific, often 20+ hours a week in season. It taught me the grit, communication and time management I bring to every team I join.</p>
-   <div class="facts3"><div><b>3.96 GPA</b><span>BBA Marketing · Dean's List</span></div><div><b>3 Seasons</b><span>Pacific Women's Soccer</span></div><div><b>28k Views</b><span>PhasesHawaii reel</span></div></div>
+   <div class="facts3"><div><b>3.96 GPA</b><span>BBA Marketing · Dean's List</span></div><div><b>3 Seasons</b><span>Pacific Women's Soccer</span></div><div><b>30 Companies</b><span>AMA Boxer Network event</span></div><div><b>75+ Guests</b><span>BMG launch event</span></div><div><b>28k Views</b><span>PhasesHawaii reel</span></div></div>
   </div>
   <div class="board">
    <button class="pol b1" data-photo="2"><img src="img/me-soccer.webp" alt="Rissalyn on the soccer field in a Pacific Soccer shirt"><span class="cap">Game Day</span></button>
@@ -262,7 +286,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   <h2 class="tt c"><span class="s">Swipe Through</span><span class="g">My Work</span></h2>
   <div class="phones" id="phones"></div>
   <div class="feat2" id="sponsorship">
-   <div><p class="eyebrow">Pacific University Athletics · Internship</p><h3>Fuel the Fight: Back the Boxers</h3><p>The 2025–26 sponsorship program I built for Pacific Athletics, with tiered packages like Player and Coach, in-game experiences and Junior Boxer Camp sponsorships. I took it to market in Forest Grove and Hillsboro and closed a sponsor for the basketball season.</p></div>
+   <div class="sks"><span class="sk">HubSpot forms</span><span class="sk">Landing page</span></div>
+   <div><p class="eyebrow">Pacific University Athletics · Team project</p><h3>Fuel the Fight: Back the Boxers</h3><p>Pacific Athletics' 2025–26 sponsorship program was a team effort, with tiered packages like Player and Coach, in-game experiences and Junior Boxer Camp sponsorships. I helped build it, and I created the landing page for the halftime event sign-up and the sign-up form in HubSpot.</p></div>
    <div class="strip" id="sstrip" aria-label="Sponsorship program pages"></div>
   </div>
   <div class="more" id="more"></div>
@@ -273,7 +298,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <section class="page alt" id="ama">
  <div class="wrap amag">
   <div>
-   <p class="eyebrow">American Marketing Association · Pacific University</p>
+   <div class="toprow"><p class="eyebrow">American Marketing Association · Pacific University</p><div class="sks"><span class="sk">Leadership</span><span class="sk">Social media</span></div></div>
    <h2 class="tt"><span class="s">VP of</span><span class="g" style="font-size:clamp(48px,6.6vw,92px)">Marketing</span></h2>
    <p>As VP of Marketing I'm the head of marketing for Pacific's AMA chapter. I run our social media and lead a small marketing team that creates our event promotions, recaps and everyday posts.</p>
   </div>
@@ -282,9 +307,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
    <button class="pol a2" data-k="speaker" data-i="0"><img src="img/speaker-1.webp" alt="Guest speaker recap carousel cover"><span class="cap">Speaker Recap</span></button>
   </div>
   <div class="amacards">
-    <div class="panel"><div class="scr">Boxer Network</div><div class="in"><p class="who2">Spring 2026 · Recruiting event</p><ul><li>Planned, organized and ran the event from start to finish</li><li>Connected Pacific students with recruiters from 30 companies across many fields</li></ul></div></div>
-    <div class="panel"><div class="scr">HubSpot</div><div class="in"><p class="who2">Event communications</p><ul><li>Managed all emails and communications for the event in HubSpot</li><li>Sent guests and attendees the event details and information they needed</li></ul></div></div>
-    <div class="panel"><div class="scr">The Team</div><div class="in"><p class="who2">Head of marketing</p><ul><li>Lead a small marketing team</li><li>Own the AMA's social media, from AMA-zing Week to guest speaker recaps</li></ul></div></div>
+    <div class="panel"><div class="hd"><div class="scr">Boxer Network</div><div class="sks"><span class="sk">Event planning</span></div></div><div class="in"><p class="who2">Spring 2026 · Recruiting event</p><ul><li>Planned, organized and ran the event from start to finish</li><li>Connected Pacific students with recruiters from 30 companies across many fields</li></ul></div></div>
+    <div class="panel"><div class="hd"><div class="scr">HubSpot</div><div class="sks"><span class="sk">Email marketing</span></div></div><div class="in"><p class="who2">Event communications</p><ul><li>Managed all emails and communications for the event in HubSpot</li><li>Sent guests and attendees the event details and information they needed</li></ul></div></div>
+    <div class="panel"><div class="hd"><div class="scr">The Team</div><div class="sks"><span class="sk">Leadership</span></div></div><div class="in"><p class="who2">Head of marketing</p><ul><li>Lead a small marketing team</li><li>Own the AMA's social media, from AMA-zing Week to guest speaker recaps</li></ul></div></div>
 
  </div>
 </section>
@@ -292,7 +317,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 
 <section class="page alt" id="girlies">
  <div class="wrap">
-  <p class="eyebrow">Campaign challenge · strategy and creative</p>
+  <div class="toprow"><p class="eyebrow">Campaign challenge · strategy and creative</p><div class="sks"><span class="sk">Campaign strategy</span><span class="sk">Audience personas</span></div></div>
   <h2 class="tt"><span class="s">Girlies on a</span><span class="g">Budget</span></h2>
   <div class="two">
    <div>
@@ -321,7 +346,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 
 <section class="page" id="pacscape">
  <div class="wrap">
-  <p class="eyebrow">Client projects · Boxer Marketing Group</p>
+  <div class="toprow"><p class="eyebrow">Client projects · Boxer Marketing Group</p><div class="sks"><span class="sk">HubSpot</span><span class="sk">CRM</span><span class="sk">Email authentication</span></div></div>
   <h2 class="tt"><span class="s">The Lead</span><span class="g">Pipeline</span></h2>
   <p style="max-width:62ch;margin-bottom:22px">Two separate client campaigns I've worked on as Engagement and Analytics Manager. Pick a campaign, then select a stage to see what it involves.</p>
   <div class="ctabs chips" id="ctabs" role="group" aria-label="Campaigns"></div>
@@ -331,30 +356,22 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
  </div>
 </section>
 
-<section class="page" id="skills">
- <div class="wrap">
-  <h2 class="tt c"><span class="s">What I Bring</span><span class="g">Skills</span></h2>
-  <div class="bring">
-   <div class="panel"><div class="scr">Creative</div><div class="in"><ul><li>Instagram carousels</li><li>Reels</li><li>Canva</li><li>Captions and copy</li><li>Later scheduling</li></ul></div></div>
-   <div class="panel"><div class="scr">Strategy</div><div class="in"><ul><li>Audience personas</li><li>Customer journey maps</li><li>Campaign planning</li><li>Sponsorship strategy</li><li>Presenting</li></ul></div></div>
-   <div class="panel"><div class="scr">Systems</div><div class="in"><ul><li>HubSpot Marketing Hub</li><li>CRM lead tracking</li><li>SPF, DKIM and DMARC</li><li>Excel and Power Query</li><li>Data analytics</li></ul></div></div>
-  </div>
- </div>
-</section>
 <div class="scallop" style="--from:var(--paper);--to:var(--blush)"></div>
 
-<section class="page alt" id="pie">
- <div class="wrap pie">
+<section class="page alt" id="launch">
+ <div class="wrap two">
   <div>
-   <h2 class="tt"><span class="s">A Slice of</span><span class="g">The Pie</span></h2>
-   <p>From a student-led agency and campus clubs to internships in Honolulu, I've worked for very different audiences: small-business owners deciding whether to outsource, recruiters and students at networking events, credit union members drifting away, and Gen Z girls deciding whether budgeting is for them.</p>
-   <p>The chart shows how the projects in this portfolio split across the kinds of work I do. Select a slice to see which projects sit in it.</p>
+   <div class="toprow"><p class="eyebrow">Boxer Marketing Group · March 2026</p><div class="sks"><span class="sk">HubSpot</span><span class="sk">Event marketing</span></div></div>
+   <h2 class="tt"><span class="s">Launching</span><span class="g">BMG</span></h2>
+   <p>I helped found Boxer Marketing Group, a self-sustaining student-led marketing agency, and led the campaign for our launch event in March 2026.</p>
+   <p style="margin-top:12px">We used HubSpot to reach 1,000 local businesses with a goal of 100 attendees, confirmed RSVPs with our invite form and calendar feature, and presented our DIY marketing solution to the room. More than 75 people came.</p>
+   <div class="lstats"><div><b>75%+</b><span>of our attendance goal reached</span></div><div><b>7.5%+</b><span>of businesses reached showed up</span></div></div>
   </div>
-  <div>
-   <div class="pfig"><svg id="pfig" viewBox="-110 -110 220 220" role="img" aria-label="Share of portfolio projects by type"></svg></div>
-   <div class="pkeys" id="pkeys"></div>
-   <div class="plist" id="plist" aria-live="polite"></div>
-  </div>
+  <div class="panel"><div class="hd"><div class="scr">The Launch Funnel</div></div><div class="in">
+   <p class="who2" style="margin-bottom:6px">Select a step to see what it took.</p>
+   <div class="funnel" id="funnel" role="group" aria-label="Launch funnel"></div>
+   <div class="ldet" id="ldet" aria-live="polite"></div>
+  </div></div>
  </div>
 </section>
 <div class="scallop" style="--from:var(--blush);--to:var(--paper)"></div>
@@ -369,7 +386,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     <div class="job"><h3>Social Media Marketing Intern</h3><p class="org">PhasesHawaii · May 2026 – Present</p><ul><li>Designed, marketed and sold my own line of hair clips.</li><li>Supported product marketing campaigns for several new launches.</li><li>Contributed to a 28k-view reel, one of the most-viewed on the brand's social media (<a href="https://www.instagram.com/phaseshawaii/reel/Da7Lve5OEs7/" target="_blank" rel="noopener" style="color:var(--script)">watch it here</a>).</li><li>Modeled for the brand in new launches.</li></ul></div>
     <div class="job"><h3>Pokémon Side Business</h3><p class="org">808_tandemart</p><ul><li>Co-run a Pokémon side business and manage our social media accounts (<a href="https://www.instagram.com/808_tandemart/" target="_blank" rel="noopener" style="color:var(--script)">@808_tandemart</a>).</li></ul></div>
     <div class="job"><h3>VP of Marketing</h3><p class="org">American Marketing Association, Pacific University · Oct 2025 – Present</p><ul><li>Previously VP of Recruitment and Engagement.</li><li>Head of marketing for the chapter: run our social media and lead a small marketing team.</li><li>Planned, organized and ran Boxer Network in spring 2026, connecting Pacific students with recruiters from 30 companies, with all event emails and attendee communications in HubSpot.</li><li>Created AMA Instagram content, including AMA-zing Week and guest speaker recaps.</li></ul></div>
-    <div class="job"><h3>Leadership Through Technology Intern</h3><p class="org">Pacific University Athletics · Sep – Nov 2025</p><ul><li>Built a sponsorship playbook with halftime events, a sponsorship program and a Fan of the Month initiative.</li><li>Created a go-to-market and outreach plan for Forest Grove and Hillsboro businesses, and closed a sponsor for the 2025–26 basketball season.</li></ul></div>
+    <div class="job"><h3>Leadership Through Technology Intern</h3><p class="org">Pacific University Athletics · Sep – Nov 2025</p><ul><li>Helped build Fuel the Fight, the team's 2025–26 sponsorship program, and created the halftime event sign-up landing page and sign-up form in HubSpot.</li><li>Built a Fan of the Month landing page and QR code for fan engagement.</li><li>Created a go-to-market and outreach plan for Forest Grove and Hillsboro businesses, and closed a sponsor for the 2025–26 basketball season.</li></ul></div>
     <div class="job"><h3>Varsity Student-Athlete</h3><p class="org">Pacific University Women's Soccer · 2024 – 2026</p><ul><li>Three collegiate seasons in the Northwest Conference, with 20+ hours a week of practice, travel and competition in season.</li><li>2024 All-NWC Honorable Mention; 2026 All-NWC Athlete of the Week.</li></ul></div>
     <div class="job"><h3>Education</h3><p class="org">Pacific University · BBA, Marketing · Aug 2024 – Dec 2026</p><ul><li>3.96 GPA; Dean's List 2025 and 2026.</li><li>Capstone: Eccentric Performance, our team's athletic footwear company in the Business Strategy Game (BSG) simulation.</li><li>Gen Z financial wellness campaign challenge: “Girlies on a Budget.”</li></ul></div>
     <div class="job"><h3>Earlier experience</h3><p class="org">Honolulu, Hawai'i</p><ul><li>Payment Operations Intern, HawaiiUSA Federal Credit Union (2024): card services and fraud investigations.</li><li>Clerical Office Worker, The Law Office of Alen Kaneshiro (2022 – 2026).</li><li>Peer Mentor, Na Haumana O Hawai'i at Pacific (2025 – 2026).</li></ul></div>
@@ -428,8 +445,9 @@ const ICON={
  skills:'<path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.8-.7L12 3z"/>',
  pie:'<path d="M12 3v9h9a9 9 0 1 1-9-9z"/><path d="M15 2.6A9 9 0 0 1 21.4 9H15V2.6z"/>',
  exp:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18"/>',
+ rocket:'<path d="M12 3c3.5 2 5 5.5 5 9l-2 3H9l-2-3c0-3.5 1.5-7 5-9z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 15l-2.5 3 3-.5M15 15l2.5 3-3-.5M12 18v3"/>',
  hi:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/>'};
-const sections=[["intro","About me","me"],["work","My work","work"],["ama","AMA","ama"],["girlies","Girlies","girlies"],["pacscape","Pipeline","pipe"],["skills","Skills","skills"],["pie","The pie","pie"],["experience","Experience","exp"],["connect","Say hi","hi"]];
+const sections=[["intro","About me","me"],["work","My work","work"],["ama","AMA","ama"],["girlies","Girlies","girlies"],["pacscape","Pipeline","pipe"],["launch","Launch","rocket"],["experience","Experience","exp"],["connect","Say hi","hi"]];
 document.getElementById("highlights").innerHTML=sections.map(([id,n,ic])=>`<a class="hl" href="#${id}"><span class="ring"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg></span></span><span>${n}</span></a>`).join("");
 const navln=document.getElementById("navln");
 navln.innerHTML=sections.map(([id,n])=>`<a href="#${id}" data-id="${id}">${n}</a>`).join("");
@@ -452,8 +470,8 @@ document.querySelectorAll("[data-photo]").forEach(b=>b.addEventListener("click",
 document.querySelectorAll(".pol[data-k]").forEach(b=>b.addEventListener("click",()=>openLb(b.dataset.k,+b.dataset.i)));
 
 const sbg={thank:"#2a1d17",hired:"#fdf8f4",plate:"#a50000",girlies:"#ffffff",speaker:"#f1efea",ama:"#ffffff"};
-const phones=[["hired","BMG services","A 7-slide walkthrough tied together by one stitched line."],["plate","BMG brand voice","Taking marketing off a business owner's plate."],["girlies","Campaign creative","Five budget personalities for Gen Z girls."],["speaker","Event recap","Scrapbook recap of Dr. Kees Smeets' talk."],["ama","Event promo","One schedule for AMA-zing Week."],["thank","BMG seasonal","A Thanksgiving thank-you to students, clients, advisors and community."]];
-document.getElementById("phones").innerHTML=phones.map(([k,h,p])=>{const n=sets[k].s.length;return `<div class="ph" data-k="${k}"><h3>${esc(h)}</h3><div class="frame"><div class="screen" style="--sbg:${sbg[k]}"><div class="track" tabindex="0" aria-label="${esc(sets[k].t)}">${sets[k].s.map((a,i)=>`<button data-i="${i}" aria-label="View slide ${i+1} full size"><img loading="lazy" src="${src(k,i)}" alt="${esc(a)}"></button>`).join("")}</div></div></div><div class="dots">${n>1?sets[k].s.map((_,i)=>`<button data-i="${i}" aria-label="Slide ${i+1}" aria-current="${i===0}"></button>`).join(""):""}</div><p>${esc(p)}</p></div>`}).join("");
+const phones=[["hired","BMG services","A 7-slide walkthrough tied together by one stitched line.","Storytelling"],["plate","BMG brand voice","Taking marketing off a business owner's plate.","Brand voice"],["girlies","Campaign creative","Five budget personalities for Gen Z girls.","Campaign strategy"],["speaker","Event recap","Scrapbook recap of Dr. Kees Smeets' talk.","Canva design"],["ama","Event promo","One schedule for AMA-zing Week.","Event promotion"],["thank","BMG seasonal","A Thanksgiving thank-you to students, clients, advisors and community.","Content strategy"]];
+document.getElementById("phones").innerHTML=phones.map(([k,h,p,sk])=>{const n=sets[k].s.length;return `<div class="ph" data-k="${k}"><h3>${esc(h)}</h3><span class="sk">${esc(sk)}</span><div class="frame"><div class="screen" style="--sbg:${sbg[k]}"><div class="track" tabindex="0" aria-label="${esc(sets[k].t)}">${sets[k].s.map((a,i)=>`<button data-i="${i}" aria-label="View slide ${i+1} full size"><img loading="lazy" src="${src(k,i)}" alt="${esc(a)}"></button>`).join("")}</div></div></div><div class="dots">${n>1?sets[k].s.map((_,i)=>`<button data-i="${i}" aria-label="Slide ${i+1}" aria-current="${i===0}"></button>`).join(""):""}</div><p>${esc(p)}</p></div>`}).join("");
 document.querySelectorAll(".ph").forEach(ph=>{
  const k=ph.dataset.k,tr=ph.querySelector(".track"),dots=[...ph.querySelectorAll(".dots button")];
  const idx=()=>Math.round(tr.scrollLeft/tr.clientWidth);
@@ -464,16 +482,16 @@ document.querySelectorAll(".ph").forEach(ph=>{
 });
 
 const more=[
- {n:"More BMG",w:"Instagram · Marketing Director",ig:{u:"https://www.instagram.com/boxermarketinggroup/",b:"Follow @boxermarketinggroup",s:"My posts: Sept. – Dec. 2026"},i:["Consistent posting, three times a week from September to December 2026","A balanced mix of carousels, reels and static posts","Every post built on BMG's brand strategy and mission","One consistent look and voice across the whole feed"]},
- {n:"PhasesHawaii",w:"Social media marketing intern",i:["Designed, marketed and sold my own line of hair clips","Disney Kuiki claw clip reel: 28k views, one of the brand's most-viewed","Product launch campaigns and modeling for new releases"],v:"https://www.instagram.com/phaseshawaii/reel/Da7Lve5OEs7/"},
- {n:"808_tandemart",w:"Side business · Pokémon",i:["Co-run a Pokémon side business","Manage our social media accounts"],ig:{u:"https://www.instagram.com/808_tandemart/",b:"Follow @808_tandemart",s:"Our Pokémon socials on Instagram"}},
- {n:"Pacscape WA",w:"Client ad campaign · HubSpot",i:["Target forms and hidden fields for ad tracking","Campaign, source and click ID data in the CRM","SPF, DKIM and DMARC for the newsletter"],l:"#pacscape"},
- {n:"Osprey ZoomInfo",w:"Client prospect campaign · Oregon pilot",i:["About 850 ZoomInfo records organized and deduplicated","Customer look-alike profile and prospect ranking","Three-touch, sector-specific email sequence in HubSpot"],l:"#pacscape"},
- {n:"HawaiiUSA",w:"Digital innovation intern · silent attrition",i:["White paper defining silent attrition","Power Query analysis of a 100,000-member sample","4 attrition personas and 4 customer journey maps"]},
- {n:"Pacific Athletics",w:"Leadership Through Technology intern",i:["Sponsorship playbook and go-to-market plan","Fan of the Month landing page and QR code","Closed a sponsor for the 2025–26 basketball season"],l:"#sponsorship",lt:"See the playbook"},
- {n:"Eccentric Performance",w:"Capstone · BSG simulation",i:["Our team's athletic footwear company in the Business Strategy Game (BSG)"]}
+ {n:"More BMG",sk:["Content strategy","Canva"],w:"Instagram · Marketing Director",ig:{u:"https://www.instagram.com/boxermarketinggroup/",b:"Follow @boxermarketinggroup",s:"My posts: Sept. – Dec. 2026"},i:["Consistent posting, three times a week from September to December 2026","A balanced mix of carousels, reels and static posts","Every post built on BMG's brand strategy and mission","One consistent look and voice across the whole feed"]},
+ {n:"PhasesHawaii",sk:["Social media","Product marketing"],w:"Social media marketing intern",i:["Designed, marketed and sold my own line of hair clips","Disney Kuiki claw clip reel: 28k views, one of the brand's most-viewed","Product launch campaigns and modeling for new releases"],v:"https://www.instagram.com/phaseshawaii/reel/Da7Lve5OEs7/"},
+ {n:"808_tandemart",sk:["Social media"],w:"Side business · Pokémon",i:["Co-run a Pokémon side business","Manage our social media accounts"],ig:{u:"https://www.instagram.com/808_tandemart/",b:"Follow @808_tandemart",s:"Our Pokémon socials on Instagram"}},
+ {n:"Pacscape WA",sk:["HubSpot","Lead tracking"],w:"Client ad campaign · HubSpot",i:["Target forms and hidden fields for ad tracking","Campaign, source and click ID data in the CRM","SPF, DKIM and DMARC for the newsletter"],l:"#pacscape"},
+ {n:"Osprey ZoomInfo",sk:["HubSpot","Data"],w:"Client prospect campaign · Oregon pilot",i:["About 850 ZoomInfo records organized and deduplicated","Customer look-alike profile and prospect ranking","Three-touch, sector-specific email sequence in HubSpot"],l:"#pacscape"},
+ {n:"HawaiiUSA",sk:["Data analytics","Power Query"],w:"Digital innovation intern · silent attrition",i:["White paper defining silent attrition","Power Query analysis of a 100,000-member sample","4 attrition personas and 4 customer journey maps"]},
+ {n:"Pacific Athletics",sk:["Landing pages","HubSpot"],w:"Leadership Through Technology intern",i:["Helped build the Fuel the Fight sponsorship program (team project)","Created the halftime event sign-up landing page and HubSpot form","Fan of the Month landing page and QR code"],l:"#sponsorship",lt:"See the program"},
+ {n:"Eccentric Performance",sk:["Business strategy"],w:"Capstone · BSG simulation",i:["Our team's athletic footwear company in the Business Strategy Game (BSG)"]}
 ];
-document.getElementById("more").innerHTML=more.map(m=>`<div class="panel"><div class="scr">${esc(m.n)}</div><div class="in"><p class="who2">${esc(m.w)}</p><ul>${m.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${m.l?`<p style="margin-top:10px"><a href="${m.l}" style="color:var(--script);font-weight:500">${m.lt||"See the project"}</a></p>`:""}${m.ig?`<a class="reel" href="${m.ig.u}" target="_blank" rel="noopener"><span class="play ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".9"/></svg></span><span><b>${esc(m.ig.b)}</b><small>${esc(m.ig.s)}</small></span></a>`:""}${m.v?`<a class="reel" href="${m.v}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Watch the reel</b><small>28k views on Instagram</small></span></a>`:""}</div></div>`).join("");
+document.getElementById("more").innerHTML=more.map(m=>`<div class="panel"><div class="hd"><div class="scr">${esc(m.n)}</div><div class="sks">${(m.sk||[]).map(x=>`<span class="sk">${esc(x)}</span>`).join("")}</div></div><div class="in"><p class="who2">${esc(m.w)}</p><ul>${m.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${m.l?`<p style="margin-top:10px"><a href="${m.l}" style="color:var(--script);font-weight:500">${m.lt||"See the project"}</a></p>`:""}${m.ig?`<a class="reel" href="${m.ig.u}" target="_blank" rel="noopener"><span class="play ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".9"/></svg></span><span><b>${esc(m.ig.b)}</b><small>${esc(m.ig.s)}</small></span></a>`:""}${m.v?`<a class="reel" href="${m.v}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Watch the reel</b><small>28k views on Instagram</small></span></a>`:""}</div></div>`).join("");
 
 const gs=document.getElementById("gstrip");
 gs.innerHTML=sets.girlies.s.map((a,i)=>`<button data-i="${i}" aria-label="View ${esc(a)} full size"><img loading="lazy" src="${src("girlies",i)}" alt="${esc(a)}"></button>`).join("");
@@ -524,24 +542,16 @@ ctabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)camp(
 route.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st=+b.dataset.i;show()});
 camp(0);
 
-const pieData=[
- {n:"Social content",c:"#7B1F33",p:["You hired us just to post, but…","What if this wasn't on your plate anymore?","BMG Instagram, 3 posts a week","PhasesHawaii 28k-view reel","808_tandemart socials","BMG Thanksgiving carousel"]},
- {n:"Events",c:"#9C6B6F",p:["Guest speaker recap","AMA-zing Week 2026","Boxer Network recruiter event","BMG launch event"]},
- {n:"Strategy",c:"#4A0F1E",p:["Girlies on a Budget","My own hair clip line","Pacific Athletics sponsorship playbook","Eccentric Performance (capstone)"]},
- {n:"Data and CRM",c:"#c9a5a6",p:["Pacscape WA ad campaign tracking","Osprey ZoomInfo prospect campaign","HawaiiUSA silent attrition analysis"]}
-];
-const total=pieData.reduce((s,d)=>s+d.p.length,0);
-const raw=pieData.map(d=>d.p.length/total*100),pcts=raw.map(Math.floor);let left=100-pcts.reduce((a,b)=>a+b,0);raw.map((r,i)=>[r-Math.floor(r),i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>pcts[i]++);
-let a0=-Math.PI/2;
-const svg=document.getElementById("pfig");
-svg.innerHTML=pieData.map((d,i)=>{const a=d.p.length/total*Math.PI*2,a1=a0+a,r=100,x0=r*Math.cos(a0),y0=r*Math.sin(a0),x1=r*Math.cos(a1),y1=r*Math.sin(a1),mid=a0+a/2,lx=62*Math.cos(mid),ly=62*Math.sin(mid);const s=`<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${a>Math.PI?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${d.c}" data-i="${i}" tabindex="0" role="button" aria-label="${d.n}, ${pcts[i]}%"></path><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Bodoni Moda,serif" font-size="13" pointer-events="none">${pcts[i]}%</text>`;a0=a1;return s}).join("");
-const pk=document.getElementById("pkeys"),pl=document.getElementById("plist");
-pk.innerHTML=pieData.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><i style="background:${d.c}"></i>${d.n}</button>`).join("");
-function pick(i){svg.querySelectorAll("path").forEach(p=>p.classList.toggle("on",+p.dataset.i===i));pk.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));const d=pieData[i];pl.innerHTML=`<h3>${d.n} · ${d.p.length} of ${total} projects</h3><ul>${d.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}
-svg.addEventListener("click",e=>{const p=e.target.closest("path");if(p)pick(+p.dataset.i)});
-svg.addEventListener("keydown",e=>{const p=e.target.closest("path");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+p.dataset.i)}});
-pk.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.i)});
-pick(0);
+const steps=[
+ {n:"Reach",sub:"HubSpot",v:1000,lbl:"1,000",h:"Reach 1,000 local businesses",p:"Built our target list and sent launch invitations through HubSpot to 1,000 local businesses."},
+ {n:"Goal",sub:"Our target",v:100,lbl:"100",h:"Aim for 100 attendees",p:"Set a goal of 100 attendees, a 10% response from everyone we reached."},
+ {n:"Confirm",sub:"Invite form",v:null,lbl:"RSVPs",h:"Confirm every RSVP",p:"Guests signed up through our invite form, and the calendar feature confirmed attendance before the event."},
+ {n:"Attend",sub:"Launch night",v:75,lbl:"75+",h:"75+ attendees showed up",p:"More than 75 people came, and we presented our DIY marketing solution to the audience."}];
+const fun=document.getElementById("funnel"),ldet=document.getElementById("ldet");let fs=3;
+fun.innerHTML=steps.map((x,i)=>`<button class="fr" data-i="${i}" aria-pressed="${i===fs}"><span class="lab">${x.n}<small>${x.sub}</small></span><span class="bar"><i style="width:${x.v?Math.max(x.v/10,1):0}%"></i><b>${x.lbl}</b></span></button>`).join("");
+function lshow(){const x=steps[fs];fun.querySelectorAll(".fr").forEach((b,j)=>b.setAttribute("aria-pressed",j===fs));ldet.innerHTML=`<h3 style="font-size:20px;margin-bottom:6px">${esc(x.h)}</h3><p>${esc(x.p)}</p>`}
+fun.addEventListener("click",e=>{const b=e.target.closest(".fr");if(b){fs=+b.dataset.i;lshow()}});
+lshow();
 
 /* the stitched thread: a wavy line of stitches sewn down the page, revealed as you scroll */
 const th=document.getElementById("thread");
