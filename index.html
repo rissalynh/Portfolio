@@ -59,6 +59,7 @@ nav a.cur,nav a:hover{border-color:#E6D7D1}
 .p1{right:4%;top:0;width:min(66%,330px);transform:rotate(3deg)}
 .p2{left:0;bottom:0;width:min(44%,220px);transform:rotate(-7deg)}
 .p2::before{left:30%}
+.p2 .cap{font-size:clamp(18px,1.8vw,25px);white-space:nowrap}
 .highlights{display:flex;gap:clamp(14px,2.4vw,30px);overflow-x:auto;padding:8px 4px 12px;scrollbar-width:none;justify-content:space-between}
 .highlights::-webkit-scrollbar{display:none}
 .hl{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;width:92px}
@@ -199,7 +200,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   </div>
   <div class="snaps">
    <button class="pol p1" data-photo="0"><img src="img/me-headshot.webp" alt="Rissalyn Hara, seated portrait"><span class="cap">Hi, I'm Rissa!</span></button>
-   <button class="pol p2" data-photo="1"><img src="img/me-beach.webp" alt="Rissalyn on the beach in a floral dress"><span class="cap">808 Born and Raised</span></button>
+   <button class="pol p2" data-photo="1"><img src="img/me-flag.webp" alt="Rissalyn in her Pacific soccer jersey holding the Hawaiian flag"><span class="cap">808 Born and Raised</span></button>
   </div>
  </div>
 </header>
@@ -224,7 +225,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   <div class="board">
    <button class="pol b1" data-photo="2"><img src="img/me-soccer.webp" alt="Rissalyn on the soccer field in a Pacific Soccer shirt"><span class="cap">Game Day</span></button>
    <button class="pol b2" data-photo="3"><img src="img/me-toast.webp" alt="Rissalyn with a honey toast dessert"><span class="cap">Sweet Tooth</span></button>
-   <button class="pol b3" data-photo="4"><img src="img/me-garden.webp" alt="Rissalyn under a wooden gate in a garden"><span class="cap">Slow Days</span></button>
+   <button class="pol b3" data-photo="4"><img src="img/me-plumeria.webp" alt="Rissalyn with a plumeria flower in her hair"><span class="cap">Aloha Spirit</span></button>
   </div>
  </div>
 </section>
@@ -338,7 +339,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
      <a class="lk" href="https://www.linkedin.com/in/rissalyn-hara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/></svg><b>LinkedIn</b><span>linkedin.com/in/rissalyn-hara</span></a>
     </div>
    </div>
-   <button class="pol" data-photo="1"><img src="img/me-beach.webp" alt="Rissalyn on the beach in a floral dress"><span class="cap">Talk Soon!</span></button>
+   <button class="pol" data-photo="5"><img src="img/me-beach.webp" alt="Rissalyn on the beach in a floral dress"><span class="cap">Talk Soon!</span></button>
   </div>
   <p class="small">© 2026 Rissalyn Hara · Pacific University, Oregon. Client names appear for work I created content for.</p>
  </div>
@@ -359,12 +360,12 @@ const sets={
  girlies:{t:"5 Budget Strategies for the Girlies",s:["5 budget strategies for the girlies","Start here: the 50/30/20 rule","Strategy one: the Social Butterfly","Strategy two: the Homebody","Strategy three: the Big Dreamer","Strategy four: the Wellness Enthusiast","Strategy five: the “It” Girl","Which girlie are you?"]},
  speaker:{t:"Guest Speaker Recap",s:["The Psychology of the (Un)sustainable Consumer","“Humans are to thinking as cats are to water”","Sandwich bar and session photos"]},
  ama:{t:"AMA-zing Week 2026",s:["Five days of events, Oct 12–16"]},
- me:{t:"Rissa",s:["Hi, I'm Rissa!","808 Born and Raised","Game Day","Sweet Tooth","Slow Days"],f:["me-headshot","me-beach","me-soccer","me-toast","me-garden"]}
+ me:{t:"Rissa",s:["Hi, I'm Rissa!","808 Born and Raised","Game Day","Sweet Tooth","Aloha Spirit","Talk Soon!"],f:["me-headshot","me-flag","me-soccer","me-toast","me-plumeria","me-beach"]}
 };
 const src=(k,i)=>sets[k].f?`img/${sets[k].f[i]}.webp`:`img/${k}-${i+1}.webp`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const sections=[["intro","About me","me-toast"],["work","My work","hired-1"],["girlies","Girlies","girlies-1"],["pacscape","Pipeline","hired-6"],["skills","Skills","hired-5"],["pie","The pie","plate-1"],["experience","Experience","me-soccer"],["connect","Say hi","me-beach"]];
+const sections=[["intro","About me","me-toast"],["work","My work","hired-1"],["girlies","Girlies","girlies-1"],["pacscape","Pipeline","hired-6"],["skills","Skills","hired-5"],["pie","The pie","plate-1"],["experience","Experience","me-flag"],["connect","Say hi","me-beach"]];
 document.getElementById("highlights").innerHTML=sections.map(([id,n,im])=>`<a class="hl" href="#${id}"><span class="ring"><img src="img/${im}.webp" alt=""></span><span>${n}</span></a>`).join("");
 const navln=document.getElementById("navln");
 navln.innerHTML=sections.map(([id,n])=>`<a href="#${id}" data-id="${id}">${n}</a>`).join("");
