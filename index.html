@@ -161,6 +161,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .job .org{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--script);margin:2px 0 8px}
 .job ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
 .exp .side{position:sticky;top:90px}
+.exp .side .pol{position:relative;transform:rotate(3deg);width:100%}
 .connect{background:var(--wine);color:#E6D7D1}
 .connect .tt .g{color:#94505f;text-shadow:3px 6px 12px rgba(0,0,0,.35)}
 .connect .tt .s{color:#f0c4ca}
@@ -181,6 +182,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .feat2 h3{font-size:clamp(24px,2.6vw,32px);margin:6px 0 10px}
 .feat2 .strip{margin-top:0}
 .feat2 .strip button{flex-basis:clamp(150px,30%,220px)}
+.amag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.amacards{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.amacards .scr{font-size:clamp(26px,2.4vw,32px)}
+.amacards .in{padding:16px}
+.amapics{display:flex;gap:22px;justify-content:center;align-items:flex-start;padding-top:14px}
+.amapics .pol{position:relative;width:min(48%,250px)}
+.amapics .pol img{object-fit:contain;background:#fff}
+.a1{transform:rotate(-3deg)}
+.a2{transform:rotate(3deg);margin-top:30px}
 .ctabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .cdesc{color:var(--mute);margin:0 0 18px;max-width:70ch;font-size:15px}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(18,16,18,.93);display:none;align-items:center;justify-content:center;padding:16px}
@@ -191,7 +201,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .lbb{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#E6D7D1;color:#121012;font-size:22px;cursor:pointer}
 .lbx{top:12px;right:12px}.lbp{left:12px;top:50%}.lbn{right:12px;top:50%}
 @media(max-width:1100px){.phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(200px,42%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.ph{scroll-snap-align:center}.bring{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.highlights{justify-content:flex-start}}
-@media(max-width:800px){.feat2,.hgrid,.who,.two,.pie,.conn,.exp{grid-template-columns:minmax(0,1fr)}.snaps{min-height:470px;max-width:420px;width:100%;margin:0 auto}.board{min-height:760px;max-width:460px;width:100%;margin:0 auto}.exp .side{display:none}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.route::before{display:none}.tiers{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:1000px){.amacards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.amag,.feat2,.hgrid,.who,.two,.pie,.conn,.exp{grid-template-columns:minmax(0,1fr)}.snaps{min-height:470px;max-width:420px;width:100%;margin:0 auto}.board{min-height:760px;max-width:460px;width:100%;margin:0 auto}.exp .side{display:none}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.route::before{display:none}.tiers{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:560px){.phones{grid-auto-columns:72%}.bring{grid-template-columns:minmax(0,1fr)}.links,.facts3{grid-template-columns:minmax(0,1fr)}.board{min-height:560px}.lbp,.lbn{top:auto;bottom:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -253,6 +264,26 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
  </div>
 </section>
 <div class="scallop" style="--from:var(--paper);--to:var(--blush)"></div>
+
+<section class="page alt" id="ama">
+ <div class="wrap amag">
+  <div>
+   <p class="eyebrow">American Marketing Association · Pacific University</p>
+   <h2 class="tt"><span class="s">VP of</span><span class="g" style="font-size:clamp(48px,6.6vw,92px)">Marketing</span></h2>
+   <p>As VP of Marketing I'm the head of marketing for Pacific's AMA chapter. I run our social media and lead a small marketing team that creates our event promotions, recaps and everyday posts.</p>
+  </div>
+  <div class="amapics">
+   <button class="pol a1" data-k="ama" data-i="0"><img src="img/ama-1.webp" alt="AMA-zing Week 2026 schedule flyer"><span class="cap">AMA-zing Week</span></button>
+   <button class="pol a2" data-k="speaker" data-i="0"><img src="img/speaker-1.webp" alt="Guest speaker recap carousel cover"><span class="cap">Speaker Recap</span></button>
+  </div>
+  <div class="amacards">
+    <div class="panel"><div class="scr">Boxer Network</div><div class="in"><p class="who2">Spring 2026 · Recruiting event</p><ul><li>Planned, organized and ran the event from start to finish</li><li>Connected Pacific students with recruiters from 30 companies across many fields</li></ul></div></div>
+    <div class="panel"><div class="scr">HubSpot</div><div class="in"><p class="who2">Event communications</p><ul><li>Managed all emails and communications for the event in HubSpot</li><li>Sent guests and attendees the event details and information they needed</li></ul></div></div>
+    <div class="panel"><div class="scr">The Team</div><div class="in"><p class="who2">Head of marketing</p><ul><li>Lead a small marketing team</li><li>Own the AMA's social media, from AMA-zing Week to guest speaker recaps</li></ul></div></div>
+
+ </div>
+</section>
+<div class="scallop" style="--from:var(--blush);--to:var(--blush)"></div>
 
 <section class="page alt" id="girlies">
  <div class="wrap">
@@ -331,14 +362,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     <div class="job"><h3>Marketing Director · Engagement and Analytics Manager</h3><p class="org">Boxer Marketing Group · Dec 2025 – Present</p><ul><li>Helped found BMG, a self-sustaining student-led marketing agency, and led its March launch: targeted 1,000 businesses through HubSpot for 100 attendees and drew 75+.</li><li>Run the BMG Instagram, posting consistently three times a week since September 2026 with one clear brand voice.</li><li>Pacscape Washington ad campaign: built target forms and hidden fields that capture campaign, source and click ID data, and set up SPF, DKIM and DMARC for newsletter delivery.</li><li>Osprey ZoomInfo campaign: an Oregon pilot that organizes about 850 ZoomInfo prospects, builds a customer look-alike profile and plans a three-touch email sequence in HubSpot.</li><li>Coordinated a shared tracking plan across teams and a successful lead path test before launch.</li></ul></div>
     <div class="job"><h3>Digital Innovation College Intern</h3><p class="org">HawaiiUSA Federal Credit Union · May – Aug 2026</p><ul><li>Wrote a white paper on silent attrition: what it is, how to spot it, and why it matters to HawaiiUSA.</li><li>Used Power Query in Excel to clean and analyze a 100,000-member sample.</li><li>Built a silent attrition phases matrix, 4 attrition personas and 4 customer journey maps for executive leadership.</li></ul></div>
     <div class="job"><h3>Social Media Marketing Intern</h3><p class="org">PhasesHawaii · May 2026 – Present</p><ul><li>Designed, marketed and sold my own line of hair clips.</li><li>Supported product marketing campaigns for several new launches.</li><li>Contributed to a 28k-view reel, one of the most-viewed on the brand's social media (<a href="https://www.instagram.com/phaseshawaii/reel/Da7Lve5OEs7/" target="_blank" rel="noopener" style="color:var(--script)">watch it here</a>).</li><li>Modeled for the brand in new launches.</li></ul></div>
-    <div class="job"><h3>Pokémon Side Business</h3><p class="org">808_tandemart</p><ul><li>Co-run a Pokémon side business and manage our social media accounts.</li></ul></div>
-    <div class="job"><h3>VP of Marketing</h3><p class="org">American Marketing Association, Pacific University · Oct 2025 – Present</p><ul><li>Previously VP of Recruitment and Engagement.</li><li>Led Boxer Network, connecting Pacific students with recruiters from 30 companies, and ran event emails through HubSpot CRM.</li><li>Created AMA Instagram content, including AMA-zing Week and guest speaker recaps.</li></ul></div>
+    <div class="job"><h3>Pokémon Side Business</h3><p class="org">808_tandemart</p><ul><li>Co-run a Pokémon side business and manage our social media accounts (<a href="https://www.instagram.com/808_tandemart/" target="_blank" rel="noopener" style="color:var(--script)">@808_tandemart</a>).</li></ul></div>
+    <div class="job"><h3>VP of Marketing</h3><p class="org">American Marketing Association, Pacific University · Oct 2025 – Present</p><ul><li>Previously VP of Recruitment and Engagement.</li><li>Head of marketing for the chapter: run our social media and lead a small marketing team.</li><li>Planned, organized and ran Boxer Network in spring 2026, connecting Pacific students with recruiters from 30 companies, with all event emails and attendee communications in HubSpot.</li><li>Created AMA Instagram content, including AMA-zing Week and guest speaker recaps.</li></ul></div>
     <div class="job"><h3>Leadership Through Technology Intern</h3><p class="org">Pacific University Athletics · Sep – Nov 2025</p><ul><li>Built a sponsorship playbook with halftime events, a sponsorship program and a Fan of the Month initiative.</li><li>Created a go-to-market and outreach plan for Forest Grove and Hillsboro businesses, and closed a sponsor for the 2025–26 basketball season.</li></ul></div>
     <div class="job"><h3>Varsity Student-Athlete</h3><p class="org">Pacific University Women's Soccer · 2024 – 2026</p><ul><li>Three collegiate seasons in the Northwest Conference, with 20+ hours a week of practice, travel and competition in season.</li><li>2024 All-NWC Honorable Mention; 2026 All-NWC Athlete of the Week.</li></ul></div>
     <div class="job"><h3>Education</h3><p class="org">Pacific University · BBA, Marketing · Aug 2024 – Dec 2026</p><ul><li>3.96 GPA; Dean's List 2025 and 2026.</li><li>Capstone: Eccentric Performance, our team's athletic footwear company in the Business Strategy Game (BSG) simulation.</li><li>Gen Z financial wellness campaign challenge: “Girlies on a Budget.”</li></ul></div>
     <div class="job"><h3>Earlier experience</h3><p class="org">Honolulu, Hawai'i</p><ul><li>Payment Operations Intern, HawaiiUSA Federal Credit Union (2024): card services and fraud investigations.</li><li>Clerical Office Worker, The Law Office of Alen Kaneshiro (2022 – 2026).</li><li>Peer Mentor, Na Haumana O Hawai'i at Pacific (2025 – 2026).</li></ul></div>
    </div>
-   <div class="side"><div class="frame"><div class="screen" style="--sbg:#fdf8f4"><img src="img/hired-4.webp" alt="We do a content shoot slide" style="aspect-ratio:9/16;object-fit:contain;width:100%"></div></div></div>
+   <div class="side"><button class="pol" data-photo="6"><img src="img/me-garden.webp" alt="Rissalyn under a wooden gate in a garden"><span class="cap">Always Exploring</span></button></div>
   </div>
  </div>
 </section>
@@ -378,12 +409,12 @@ const sets={
  ama:{t:"AMA-zing Week 2026",s:["Five days of events, Oct 12–16"]},
  thank:{t:"What We're Thankful For",s:["What we're thankful for","Our students","Our clients","Our advisors","Our community","Happy Thanksgiving!"]},
  spons:{t:"Fuel the Fight: Back the Boxers",s:["Cover: 2025–2026 Sponsorship Program","Pacific University by the numbers","Player program","Coach program","Future Boxers: Junior Boxer Camp","Core values"],f:["spons-1","spons-2","spons-5","spons-6","spons-11","spons-12"]},
- me:{t:"Rissa",s:["Hi, I'm Rissa!","808 Born and Raised","Game Day","Sweet Tooth","Luau and Hoike!","Talk Soon!"],f:["me-headshot","me-flag","me-soccer","me-toast","me-plumeria","me-beach"]}
+ me:{t:"Rissa",s:["Hi, I'm Rissa!","808 Born and Raised","Game Day","Sweet Tooth","Luau and Hoike!","Talk Soon!","Always Exploring"],f:["me-headshot","me-flag","me-soccer","me-toast","me-plumeria","me-beach","me-garden"]}
 };
 const src=(k,i)=>sets[k].f?`img/${sets[k].f[i]}.webp`:`img/${k}-${i+1}.webp`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const sections=[["intro","About me","me-toast"],["work","My work","hired-1"],["girlies","Girlies","girlies-1"],["pacscape","Pipeline","hired-6"],["skills","Skills","hired-5"],["pie","The pie","plate-1"],["experience","Experience","me-flag"],["connect","Say hi","me-beach"]];
+const sections=[["intro","About me","me-toast"],["work","My work","hired-1"],["ama","AMA","ama-1"],["girlies","Girlies","girlies-1"],["pacscape","Pipeline","hired-6"],["skills","Skills","hired-5"],["pie","The pie","plate-1"],["experience","Experience","me-flag"],["connect","Say hi","me-beach"]];
 document.getElementById("highlights").innerHTML=sections.map(([id,n,im])=>`<a class="hl" href="#${id}"><span class="ring"><img src="img/${im}.webp" alt=""></span><span>${n}</span></a>`).join("");
 const navln=document.getElementById("navln");
 navln.innerHTML=sections.map(([id,n])=>`<a href="#${id}" data-id="${id}">${n}</a>`).join("");
@@ -403,6 +434,7 @@ document.getElementById("lbn").addEventListener("click",()=>step(1));
 lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
 document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
 document.querySelectorAll("[data-photo]").forEach(b=>b.addEventListener("click",()=>openLb("me",+b.dataset.photo)));
+document.querySelectorAll(".pol[data-k]").forEach(b=>b.addEventListener("click",()=>openLb(b.dataset.k,+b.dataset.i)));
 
 const sbg={thank:"#2a1d17",hired:"#fdf8f4",plate:"#a50000",girlies:"#ffffff",speaker:"#f1efea",ama:"#ffffff"};
 const phones=[["hired","BMG services","A 7-slide walkthrough tied together by one stitched line."],["plate","BMG brand voice","Taking marketing off a business owner's plate."],["girlies","Campaign creative","Five budget personalities for Gen Z girls."],["speaker","Event recap","Scrapbook recap of Dr. Kees Smeets' talk."],["ama","Event promo","One schedule for AMA-zing Week."],["thank","BMG seasonal","A Thanksgiving thank-you to students, clients, advisors and community."]];
@@ -417,16 +449,16 @@ document.querySelectorAll(".ph").forEach(ph=>{
 });
 
 const more=[
- {n:"More BMG",w:"Instagram · 3 posts a week since Sep 2026",i:["“The Content Sandwich” carousel","“Brands we've brought to life” reel","Wedge and Cured client testimonial","BMG launch event: targeted 1,000 businesses through HubSpot, 75+ attended"]},
+ {n:"More BMG",w:"Instagram · Marketing Director",i:["Consistent posting, three times a week since September 2026","A balanced mix of carousels, reels and static posts","Every post built on BMG's brand strategy and mission","One consistent look and voice across the whole feed"]},
  {n:"PhasesHawaii",w:"Social media marketing intern",i:["Designed, marketed and sold my own line of hair clips","Disney Kuiki claw clip reel: 28k views, one of the brand's most-viewed","Product launch campaigns and modeling for new releases"],v:"https://www.instagram.com/phaseshawaii/reel/Da7Lve5OEs7/"},
- {n:"808_tandemart",w:"Side business · Pokémon",i:["Co-run a Pokémon side business","Manage our social media accounts"]},
+ {n:"808_tandemart",w:"Side business · Pokémon",i:["Co-run a Pokémon side business","Manage our social media accounts"],ig:"https://www.instagram.com/808_tandemart/"},
  {n:"Pacscape WA",w:"Client ad campaign · HubSpot",i:["Target forms and hidden fields for ad tracking","Campaign, source and click ID data in the CRM","SPF, DKIM and DMARC for the newsletter"],l:"#pacscape"},
  {n:"Osprey ZoomInfo",w:"Client prospect campaign · Oregon pilot",i:["About 850 ZoomInfo records organized and deduplicated","Customer look-alike profile and prospect ranking","Three-touch, sector-specific email sequence in HubSpot"],l:"#pacscape"},
  {n:"HawaiiUSA",w:"Digital innovation intern · silent attrition",i:["White paper defining silent attrition","Power Query analysis of a 100,000-member sample","4 attrition personas and 4 customer journey maps"]},
  {n:"Pacific Athletics",w:"Leadership Through Technology intern",i:["Sponsorship playbook and go-to-market plan","Fan of the Month landing page and QR code","Closed a sponsor for the 2025–26 basketball season"],l:"#sponsorship",lt:"See the playbook"},
  {n:"Eccentric Performance",w:"Capstone · BSG simulation",i:["Our team's athletic footwear company in the Business Strategy Game (BSG)"]}
 ];
-document.getElementById("more").innerHTML=more.map(m=>`<div class="panel"><div class="scr">${esc(m.n)}</div><div class="in"><p class="who2">${esc(m.w)}</p><ul>${m.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${m.l?`<p style="margin-top:10px"><a href="${m.l}" style="color:var(--script);font-weight:500">${m.lt||"See the project"}</a></p>`:""}${m.v?`<a class="reel" href="${m.v}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Watch the reel</b><small>28k views on Instagram</small></span></a>`:""}</div></div>`).join("");
+document.getElementById("more").innerHTML=more.map(m=>`<div class="panel"><div class="scr">${esc(m.n)}</div><div class="in"><p class="who2">${esc(m.w)}</p><ul>${m.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${m.l?`<p style="margin-top:10px"><a href="${m.l}" style="color:var(--script);font-weight:500">${m.lt||"See the project"}</a></p>`:""}${m.ig?`<p style="margin-top:10px"><a href="${m.ig}" target="_blank" rel="noopener" style="color:var(--script);font-weight:500">Visit @808_tandemart on Instagram</a></p>`:""}${m.v?`<a class="reel" href="${m.v}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Watch the reel</b><small>28k views on Instagram</small></span></a>`:""}</div></div>`).join("");
 
 const gs=document.getElementById("gstrip");
 gs.innerHTML=sets.girlies.s.map((a,i)=>`<button data-i="${i}" aria-label="View ${esc(a)} full size"><img loading="lazy" src="${src("girlies",i)}" alt="${esc(a)}"></button>`).join("");
